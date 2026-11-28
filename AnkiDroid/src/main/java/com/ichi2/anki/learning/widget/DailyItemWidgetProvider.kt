@@ -10,24 +10,25 @@ import android.content.Context
 import android.content.Intent
 import android.view.View
 import android.widget.RemoteViews
+import androidx.annotation.VisibleForTesting
 import androidx.core.app.PendingIntentCompat
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.IntentHandler
 import com.ichi2.anki.R
 import com.ichi2.anki.common.coroutines.applicationScope
-import com.ichi2.anki.common.time.TimeManager
+import com.ichi2.anki.common.preferences.sharedPrefs
+import com.ichi2.anki.common.storage.CollectionHelper
+import com.ichi2.anki.common.storage.StorageDecision
 import com.ichi2.anki.learning.DailyItem
 import com.ichi2.anki.learning.DailyItems.dailyItem
+import com.ichi2.anki.learning.LearningClock
 import com.ichi2.anki.learning.LearningFeature
 import com.ichi2.anki.learning.LearningSettings
 import com.ichi2.widget.getAppWidgetManager
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 import kotlin.time.Duration.Companion.seconds
 
 /**
@@ -69,19 +70,26 @@ class DailyItemWidgetProvider : AppWidgetProvider() {
             }
         }
 
+        /**
+         * The quote or word of today. `null` if there is none, or if the storage of the collection
+         * isn't chosen yet: the widget can be updated before AnkiDroid is first opened.
+         */
+        @VisibleForTesting
+        internal suspend fun itemOfTheDay(context: Context): DailyItem? {
+            if (CollectionHelper.storageDecision(context.sharedPrefs()) == StorageDecision.Undecided) {
+                Timber.w("daily item widget: storage not chosen yet")
+                return null
+            }
+            return withCol { dailyItem(LearningClock.today()) }
+        }
+
         private suspend fun update(
             context: Context,
             manager: AppWidgetManager,
             ids: IntArray,
         ) {
             val enabled = LearningSettings.from(context).isEnabled(LearningFeature.WIDGET)
-            val item =
-                if (enabled) {
-                    val today = LocalDate.ofInstant(Instant.ofEpochMilli(TimeManager.time.intTimeMS()), ZoneId.systemDefault())
-                    withCol { dailyItem(today) }
-                } else {
-                    null
-                }
+            val item = if (enabled) itemOfTheDay(context) else null
             val views = RemoteViews(context.packageName, R.layout.widget_daily_item)
             when {
                 !enabled -> {

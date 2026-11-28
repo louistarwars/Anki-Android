@@ -48,6 +48,10 @@ class ExternalEntryPointsTest : RobolectricTest() {
                 EntryPoint.Receiver("com.ichi2.anki.receiver.SdCardReceiver"),
                 EntryPoint.Receiver("com.ichi2.widget.AddNoteWidget"),
                 EntryPoint.Receiver("com.ichi2.widget.AnkiDroidWidgetSmall"),
+                // Fork: learning tools. The 'English card' share target
+                // (com.ichi2.anki.learning.english.ShareToCardActivity) is disabled in the manifest,
+                // it opens a SingleFragmentActivity, which checks the storage
+                EntryPoint.Receiver("com.ichi2.anki.learning.widget.DailyItemWidgetProvider"),
             )
     }
 }
