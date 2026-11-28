@@ -79,4 +79,22 @@
     <string name="learning_widget_disabled">Activez « Widget sur l’écran d’accueil » dans Paramètres › Français &amp; anglais</string>
     <string name="learning_widget_empty">Ajoutez des citations ou des mots anglais pour les voir ici</string>
     <string name="learning_microphone_required">La reconnaissance vocale a besoin d’accéder au micro</string>
+    <string name="learning_ideas_sync">Mettre à jour les cartes</string>
+    <string name="learning_ideas_synced">Cartes Idée : %1$d ajoutées, %2$d mises à jour</string>
+    <string name="learning_ideas_search">Chercher une citation, un auteur, une idée</string>
+    <string name="learning_ideas_empty">Ajoutez des citations avec une idée et des thèmes (Paramètres › Français &amp; anglais) pour construire votre carte des idées</string>
+    <string name="learning_ideas_no_theme">Sans thème</string>
+    <string name="learning_ideas_no_idea">Citations sans idée</string>
+    <string name="learning_dissertation_empty">Ajoutez des sujets de dissertation (Paramètres › Français &amp; anglais) pour vous entraîner</string>
+    <string name="learning_dissertation_plan_hint">Votre problématique, votre plan, vos citations</string>
+    <string name="learning_dissertation_reveal">Voir le corrigé</string>
+    <string name="learning_dissertation_problem">Problématique</string>
+    <string name="learning_dissertation_expected_plan">Plan possible</string>
+    <string name="learning_dissertation_useful_quotes">Citations utiles</string>
+    <string name="learning_dissertation_your_quotes">Citations de vos notes sur ce thème</string>
+    <string name="learning_dissertation_mentioned">✓ Vous avez utilisé : %s</string>
+    <string name="learning_dissertation_not_mentioned">Vous pourriez aussi utiliser : %s</string>
+    <string name="learning_dissertation_grade">Connaissiez-vous bien ce sujet ?</string>
+    <string name="learning_dissertation_next">Un autre sujet</string>
+    <string name="learning_graded">Noté · de retour dans %s</string>
 </resources>

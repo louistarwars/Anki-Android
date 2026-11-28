@@ -12,6 +12,8 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -34,9 +36,11 @@ fun LearningScaffold(
     title: String,
     onNavigateUp: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
+    snackbarHostState: SnackbarHostState? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
+        snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
         topBar = {
             TopAppBar(
                 title = { Text(title) },
@@ -67,7 +71,8 @@ abstract class LearningComposeFragment : Fragment() {
     ): View =
         ComposeView(requireContext()).apply {
             setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
-            setContent { AnkiDroidTheme { Content() } }
+            // not ComposeView.Content(): this fragment's content
+            setContent { AnkiDroidTheme { this@LearningComposeFragment.Content() } }
         }
 
     protected fun navigateUp() = requireActivity().onBackPressedDispatcher.onBackPressed()

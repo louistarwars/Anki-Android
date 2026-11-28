@@ -80,4 +80,24 @@
     <string name="learning_widget_disabled">Enable ‘Home screen widget’ in Settings › French &amp; English</string>
     <string name="learning_widget_empty">Add quotes or English words to see them here</string>
     <string name="learning_microphone_required">Speech recognition needs access to the microphone</string>
+    <!-- Ideas map -->
+    <string name="learning_ideas_sync" maxLength="28">Update the cards</string>
+    <string name="learning_ideas_synced" comment="%1$d and %2$d are numbers of Idea notes">Idea cards: %1$d added, %2$d updated</string>
+    <string name="learning_ideas_search">Search a quote, an author, an idea</string>
+    <string name="learning_ideas_empty">Add quotes with an idea and themes (Settings › French &amp; English) to build your map of ideas</string>
+    <string name="learning_ideas_no_theme">Without theme</string>
+    <string name="learning_ideas_no_idea">Quotes without an idea</string>
+    <!-- Essay training -->
+    <string name="learning_dissertation_empty">Add essay subjects (Settings › French &amp; English) to train</string>
+    <string name="learning_dissertation_plan_hint">Your problem, your plan, your quotes</string>
+    <string name="learning_dissertation_reveal">See the expected answer</string>
+    <string name="learning_dissertation_problem">Problem</string>
+    <string name="learning_dissertation_expected_plan">Possible plan</string>
+    <string name="learning_dissertation_useful_quotes">Useful quotes</string>
+    <string name="learning_dissertation_your_quotes">Quotes of your notes on this theme</string>
+    <string name="learning_dissertation_mentioned" comment="%s is a list of authors">✓ You used: %s</string>
+    <string name="learning_dissertation_not_mentioned" comment="%s is a list of authors">You could also use: %s</string>
+    <string name="learning_dissertation_grade">How well did you know this subject?</string>
+    <string name="learning_dissertation_next">Another subject</string>
+    <string name="learning_graded" comment="%s is the time until the card is shown again, for example '4d'">Graded · back in %s</string>
 </resources>
