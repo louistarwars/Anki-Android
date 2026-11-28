@@ -2,6 +2,7 @@
 
 package com.ichi2.anki.learning.ui
 
+import android.content.Context
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -27,6 +28,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.fragment.app.Fragment
 import com.ichi2.anki.R
+import com.ichi2.anki.preferences.LearningToolsSettingsFragment
+import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.compose.theme.AnkiDroidTheme
 import androidx.appcompat.R as AppCompatR
 
@@ -88,3 +91,7 @@ abstract class LearningComposeFragment : Fragment() {
 
     protected fun navigateUp() = requireActivity().onBackPressedDispatcher.onBackPressed()
 }
+
+/** Opens the settings of the learning tools */
+fun openLearningSettings(context: Context) =
+    context.startActivity(PreferencesActivity.getIntent(context, LearningToolsSettingsFragment::class))

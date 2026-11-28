@@ -123,4 +123,96 @@
     <string name="learning_reader_edit" maxLength="28">Edit the text</string>
     <string name="learning_reader_coverage" comment="%1$d is a number of different words, %2$d a percentage">%1$d different words · %2$d%% in your cards</string>
     <string name="learning_reader_hint">Words of your cards are in colour. Tap a word to see it and add it to your cards</string>
+    <!-- Hands-free review -->
+    <string name="learning_hands_free_start" maxLength="28">Start</string>
+    <string name="learning_hands_free_stop" maxLength="28">Stop</string>
+    <string name="learning_hands_free_deck" comment="%s is a deck name">Deck: %s</string>
+    <string name="learning_hands_free_intro">The question is read aloud: say your answer. After the answer, say ‘again’, ‘hard’, ‘good’ or ‘easy’. Say ‘repeat’ to hear the question again, ‘I don’t know’ to hear the answer, ‘stop’ to stop</string>
+    <string name="learning_hands_free_no_recognition">Speech recognition isn’t available on this device: the cards are read aloud, grade them with the buttons</string>
+    <string name="learning_hands_free_reading">Reading the question…</string>
+    <string name="learning_hands_free_listening">Listening: say your answer</string>
+    <string name="learning_hands_free_reading_answer">Reading the answer…</string>
+    <string name="learning_hands_free_listening_grade">Listening: again, hard, good or easy?</string>
+    <string name="learning_hands_free_waiting">Not understood: tap a button</string>
+    <string name="learning_hands_free_finished">No more cards for today in this deck</string>
+    <string name="learning_hands_free_heard" comment="%s is what the speech recognition understood">You said: %s</string>
+    <string name="learning_hands_free_score" comment="%d is a percentage">Score: %d%%</string>
+    <string name="learning_hands_free_show_answer" maxLength="28">Show answer</string>
+    <string name="learning_hands_free_listen_again" maxLength="28">Listen again</string>
+    <string name="learning_hands_free_say_correct" comment="Read aloud after a correct answer">Correct!</string>
+    <string name="learning_hands_free_say_almost" comment="Read aloud after an answer which is almost correct">Almost.</string>
+    <string name="learning_hands_free_say_wrong" comment="Read aloud after a wrong answer">Not quite.</string>
+    <string name="learning_hands_free_say_answer" comment="Read aloud before the answer of the card">The answer:</string>
+    <string name="learning_hands_free_say_grade" comment="Read aloud: the learner says one of these words to grade the card">Again, hard, good, or easy?</string>
+    <string name="learning_hands_free_say_not_understood" comment="Read aloud when the grade wasn't understood">Sorry, I didn’t understand. Again, hard, good, or easy?</string>
+    <plurals name="learning_hands_free_reviewed">
+        <item quantity="one">%d card reviewed</item>
+        <item quantity="other">%d cards reviewed</item>
+    </plurals>
+    <!-- Exam mode -->
+    <string name="learning_exam_not_set">Choose the exam date and deck in the settings</string>
+    <plurals name="learning_exam_days_left">
+        <item quantity="one">%d day left</item>
+        <item quantity="other">%d days left</item>
+    </plurals>
+    <string name="learning_exam_today">The exam is today. Good luck!</string>
+    <string name="learning_exam_past">The exam date has passed</string>
+    <string name="learning_exam_learned">Cards seen</string>
+    <string name="learning_exam_mature">Well known cards (interval of 21 days or more)</string>
+    <string name="learning_exam_new_cards">New cards to learn</string>
+    <string name="learning_exam_due">Reviews due before the exam</string>
+    <string name="learning_exam_recommended" comment="%d is a number of cards">To see every card in time: %d new cards per day</string>
+    <plurals name="learning_exam_revision_days">
+        <item quantity="one">The last day before the exam is kept for revision</item>
+        <item quantity="other">The last %d days before the exam are kept for revision</item>
+    </plurals>
+    <string name="learning_exam_current" comment="%d is a number of cards">Deck preset: %d new cards per day</string>
+    <string name="learning_exam_on_track">✓ You are on track</string>
+    <string name="learning_exam_behind">At this pace, some cards won’t be seen before the exam</string>
+    <string name="learning_exam_all_seen">Every card has been seen: review them until the exam</string>
+    <string name="learning_exam_apply" comment="%d is a number of cards">Set %d new cards per day</string>
+    <string name="learning_exam_applied" comment="%d is a number of cards">New cards per day: %d</string>
+    <string name="learning_exam_auto">Adjusted every day (option ‘Adjust new cards per day’)</string>
+    <string name="learning_exam_revise_all">Revise everything before the exam</string>
+    <string name="learning_exam_revise_all_summary">Creates a filtered deck with the cards due before the exam, to review them now</string>
+    <string name="learning_exam_revision_deck" comment="Name of a filtered deck">Revision before the exam</string>
+    <string name="learning_exam_revision_created" comment="%1$s is a deck name, %2$d a number of cards">‘%1$s’: %2$d cards</string>
+    <!-- Progress dashboard -->
+    <string name="learning_dashboard_today">Today</string>
+    <plurals name="learning_dashboard_reviews_today">
+        <item quantity="one">%d review today</item>
+        <item quantity="other">%d reviews today</item>
+    </plurals>
+    <string name="learning_dashboard_goal" comment="%1$d reviews done of the daily goal of %2$d">%1$d / %2$d reviews of your daily goal</string>
+    <string name="learning_dashboard_goal_reached">✓ Daily goal reached</string>
+    <plurals name="learning_dashboard_streak">
+        <item quantity="one">%d day in a row</item>
+        <item quantity="other">%d days in a row</item>
+    </plurals>
+    <plurals name="learning_dashboard_best_streak">
+        <item quantity="one">best: %d day</item>
+        <item quantity="other">best: %d days</item>
+    </plurals>
+    <string name="learning_dashboard_last_days">Reviews of the last 14 days</string>
+    <string name="learning_dashboard_quotes">Quotes</string>
+    <string name="learning_dashboard_all_quotes">All quotes</string>
+    <string name="learning_dashboard_by_author">By author</string>
+    <string name="learning_dashboard_by_work">By work</string>
+    <string name="learning_dashboard_by_theme">By theme</string>
+    <string name="learning_dashboard_by_movement">By literary movement</string>
+    <string name="learning_dashboard_weakest" comment="%s is an author, a work or a theme">To review first: %s</string>
+    <string name="learning_dashboard_mastery_explanation">Mastery: cards with an interval of 21 days or more. Suspended cards aren’t counted</string>
+    <string name="learning_dashboard_english">English</string>
+    <plurals name="learning_dashboard_words_acquired">
+        <item quantity="one">%d word acquired</item>
+        <item quantity="other">%d words acquired</item>
+    </plurals>
+    <plurals name="learning_dashboard_words_learning">
+        <item quantity="one">%d word being learned</item>
+        <item quantity="other">%d words being learned</item>
+    </plurals>
+    <string name="learning_dashboard_level" comment="%s is a CEFR level: A1, A2, B1, B2, C1 or C2">Estimated vocabulary level: %s</string>
+    <string name="learning_dashboard_level_none">Estimated vocabulary level: before A1</string>
+    <string name="learning_dashboard_next_level" comment="%1$s is a CEFR level, %2$d a number of words">Next: %1$s at about %2$d words</string>
+    <string name="learning_dashboard_level_explanation">An indication only, from the number of English words acquired in your cards (vocabulary, false friends, phrasal verbs): a CEFR level also measures grammar, listening and speaking</string>
 </resources>

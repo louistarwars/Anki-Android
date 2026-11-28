@@ -120,4 +120,96 @@
     <string name="learning_reader_edit">Modifier le texte</string>
     <string name="learning_reader_coverage">%1$d mots différents · %2$d %% dans vos cartes</string>
     <string name="learning_reader_hint">Les mots de vos cartes sont en couleur. Touchez un mot pour le voir et l’ajouter à vos cartes</string>
+    <!-- Hands-free review -->
+    <string name="learning_hands_free_start">Démarrer</string>
+    <string name="learning_hands_free_stop">Arrêter</string>
+    <string name="learning_hands_free_deck">Paquet : %s</string>
+    <string name="learning_hands_free_intro">La question est lue à voix haute : dites votre réponse. Après la réponse, dites « encore », « difficile », « bien » ou « facile ». Dites « répète » pour réentendre la question, « je ne sais pas » pour entendre la réponse, « stop » pour arrêter</string>
+    <string name="learning_hands_free_no_recognition">La reconnaissance vocale n’est pas disponible sur cet appareil : les cartes sont lues à voix haute, notez-les avec les boutons</string>
+    <string name="learning_hands_free_reading">Lecture de la question…</string>
+    <string name="learning_hands_free_listening">À l’écoute : dites votre réponse</string>
+    <string name="learning_hands_free_reading_answer">Lecture de la réponse…</string>
+    <string name="learning_hands_free_listening_grade">À l’écoute : encore, difficile, bien ou facile ?</string>
+    <string name="learning_hands_free_waiting">Pas compris : touchez un bouton</string>
+    <string name="learning_hands_free_finished">Plus de cartes pour aujourd’hui dans ce paquet</string>
+    <string name="learning_hands_free_heard">Vous avez dit : %s</string>
+    <string name="learning_hands_free_score">Score : %d %%</string>
+    <string name="learning_hands_free_show_answer">Voir la réponse</string>
+    <string name="learning_hands_free_listen_again">Réécouter</string>
+    <string name="learning_hands_free_say_correct">Correct !</string>
+    <string name="learning_hands_free_say_almost">Presque.</string>
+    <string name="learning_hands_free_say_wrong">Pas tout à fait.</string>
+    <string name="learning_hands_free_say_answer">La réponse :</string>
+    <string name="learning_hands_free_say_grade">Encore, difficile, bien, ou facile ?</string>
+    <string name="learning_hands_free_say_not_understood">Désolé, je n’ai pas compris. Encore, difficile, bien, ou facile ?</string>
+    <plurals name="learning_hands_free_reviewed">
+        <item quantity="one">%d carte révisée</item>
+        <item quantity="other">%d cartes révisées</item>
+    </plurals>
+    <!-- Exam mode -->
+    <string name="learning_exam_not_set">Choisissez la date et le paquet de l’examen dans les paramètres</string>
+    <plurals name="learning_exam_days_left">
+        <item quantity="one">J-%d</item>
+        <item quantity="other">J-%d</item>
+    </plurals>
+    <string name="learning_exam_today">L’examen, c’est aujourd’hui. Bonne chance !</string>
+    <string name="learning_exam_past">La date de l’examen est passée</string>
+    <string name="learning_exam_learned">Cartes vues</string>
+    <string name="learning_exam_mature">Cartes bien connues (intervalle de 21 jours ou plus)</string>
+    <string name="learning_exam_new_cards">Nouvelles cartes à apprendre</string>
+    <string name="learning_exam_due">Révisions prévues avant l’examen</string>
+    <string name="learning_exam_recommended">Pour tout voir à temps : %d nouvelles cartes par jour</string>
+    <plurals name="learning_exam_revision_days">
+        <item quantity="one">Le dernier jour avant l’examen est réservé à la révision</item>
+        <item quantity="other">Les %d derniers jours avant l’examen sont réservés à la révision</item>
+    </plurals>
+    <string name="learning_exam_current">Préréglage du paquet : %d nouvelles cartes par jour</string>
+    <string name="learning_exam_on_track">✓ Vous êtes dans les temps</string>
+    <string name="learning_exam_behind">À ce rythme, des cartes ne seront pas vues avant l’examen</string>
+    <string name="learning_exam_all_seen">Toutes les cartes ont été vues : révisez-les jusqu’à l’examen</string>
+    <string name="learning_exam_apply">Régler sur %d nouvelles cartes par jour</string>
+    <string name="learning_exam_applied">Nouvelles cartes par jour : %d</string>
+    <string name="learning_exam_auto">Réglé chaque jour (option « Ajuster les nouvelles cartes par jour »)</string>
+    <string name="learning_exam_revise_all">Tout réviser avant l’examen</string>
+    <string name="learning_exam_revise_all_summary">Crée un paquet filtré avec les cartes prévues avant l’examen, pour les réviser maintenant</string>
+    <string name="learning_exam_revision_deck">Révision avant l’examen</string>
+    <string name="learning_exam_revision_created">« %1$s » : %2$d cartes</string>
+    <!-- Progress dashboard -->
+    <string name="learning_dashboard_today">Aujourd’hui</string>
+    <plurals name="learning_dashboard_reviews_today">
+        <item quantity="one">%d révision aujourd’hui</item>
+        <item quantity="other">%d révisions aujourd’hui</item>
+    </plurals>
+    <string name="learning_dashboard_goal">%1$d / %2$d révisions de votre objectif quotidien</string>
+    <string name="learning_dashboard_goal_reached">✓ Objectif quotidien atteint</string>
+    <plurals name="learning_dashboard_streak">
+        <item quantity="one">%d jour d’affilée</item>
+        <item quantity="other">%d jours d’affilée</item>
+    </plurals>
+    <plurals name="learning_dashboard_best_streak">
+        <item quantity="one">record : %d jour</item>
+        <item quantity="other">record : %d jours</item>
+    </plurals>
+    <string name="learning_dashboard_last_days">Révisions des 14 derniers jours</string>
+    <string name="learning_dashboard_quotes">Citations</string>
+    <string name="learning_dashboard_all_quotes">Toutes les citations</string>
+    <string name="learning_dashboard_by_author">Par auteur</string>
+    <string name="learning_dashboard_by_work">Par œuvre</string>
+    <string name="learning_dashboard_by_theme">Par thème</string>
+    <string name="learning_dashboard_by_movement">Par mouvement littéraire</string>
+    <string name="learning_dashboard_weakest">À revoir en priorité : %s</string>
+    <string name="learning_dashboard_mastery_explanation">Maîtrise : cartes avec un intervalle de 21 jours ou plus. Les cartes suspendues ne sont pas comptées</string>
+    <string name="learning_dashboard_english">Anglais</string>
+    <plurals name="learning_dashboard_words_acquired">
+        <item quantity="one">%d mot acquis</item>
+        <item quantity="other">%d mots acquis</item>
+    </plurals>
+    <plurals name="learning_dashboard_words_learning">
+        <item quantity="one">%d mot en cours d’apprentissage</item>
+        <item quantity="other">%d mots en cours d’apprentissage</item>
+    </plurals>
+    <string name="learning_dashboard_level">Niveau de vocabulaire estimé : %s</string>
+    <string name="learning_dashboard_level_none">Niveau de vocabulaire estimé : avant A1</string>
+    <string name="learning_dashboard_next_level">Prochain : %1$s à environ %2$d mots</string>
+    <string name="learning_dashboard_level_explanation">Une simple indication, d’après le nombre de mots anglais acquis dans vos cartes (vocabulaire, faux amis, verbes à particule) : un niveau CECRL mesure aussi la grammaire, la compréhension et l’expression orales</string>
 </resources>

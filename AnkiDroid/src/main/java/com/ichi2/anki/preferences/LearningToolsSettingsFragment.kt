@@ -19,6 +19,7 @@ import com.ichi2.anki.launchCatchingTask
 import com.ichi2.anki.learning.LearningComponents
 import com.ichi2.anki.learning.LearningFeature
 import com.ichi2.anki.learning.LearningSettings
+import com.ichi2.anki.learning.exam.ExamPlanScheduler
 import com.ichi2.anki.learning.hub.LearningHubFragment
 import com.ichi2.anki.learning.notetypes.LearningNoteType
 import com.ichi2.anki.learning.notetypes.LearningNoteTypes
@@ -70,6 +71,7 @@ class LearningToolsSettingsFragment : SettingsFragment() {
         key: String?,
     ) {
         super.onSharedPreferenceChanged(sharedPreferences, key)
+        if (key in examKeys) ExamPlanScheduler.applySettings(requireContext())
         val feature = LearningFeature.entries.firstOrNull { getString(it.keyRes) == key } ?: return
         if (!sharedPreferences.getBoolean(key, false)) {
             LearningComponents.apply(requireContext())
@@ -81,6 +83,15 @@ class LearningToolsSettingsFragment : SettingsFragment() {
         }
         LearningComponents.apply(requireContext())
     }
+
+    private val examKeys: List<String>
+        get() =
+            listOf(
+                R.string.learning_exam_key,
+                R.string.learning_exam_date_key,
+                R.string.learning_exam_deck_key,
+                R.string.learning_exam_adjust_key,
+            ).map { getString(it) }
 
     private fun installNoteTypes(types: List<LearningNoteType>) =
         launchCatchingTask {

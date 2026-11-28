@@ -9,8 +9,11 @@ import androidx.fragment.app.Fragment
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.SingleFragmentActivity
 import com.ichi2.anki.learning.LearningFeature
+import com.ichi2.anki.learning.dashboard.DashboardFragment
 import com.ichi2.anki.learning.english.AddEnglishWordFragment
 import com.ichi2.anki.learning.english.ReaderFragment
+import com.ichi2.anki.learning.exam.ExamFragment
+import com.ichi2.anki.learning.handsfree.HandsFreeFragment
 import com.ichi2.anki.learning.ideas.DissertationFragment
 import com.ichi2.anki.learning.ideas.IdeasFragment
 import kotlin.reflect.KClass
@@ -54,6 +57,24 @@ object LearningTools {
                 CommonString.learning_add_word_title,
                 CommonString.learning_add_word_summary,
                 AddEnglishWordFragment::class,
+            ),
+            LearningTool(
+                listOf(LearningFeature.HANDS_FREE),
+                CommonString.learning_hands_free_title,
+                CommonString.learning_hands_free_summary,
+                HandsFreeFragment::class,
+            ),
+            LearningTool(
+                listOf(LearningFeature.EXAM_MODE),
+                CommonString.learning_exam_title,
+                CommonString.learning_exam_summary,
+                ExamFragment::class,
+            ),
+            LearningTool(
+                listOf(LearningFeature.DASHBOARD),
+                CommonString.learning_dashboard_title,
+                CommonString.learning_dashboard_summary,
+                DashboardFragment::class,
             ),
         )
 }

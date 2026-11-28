@@ -8,13 +8,13 @@ import androidx.core.content.edit
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.CommonString
-import com.ichi2.anki.backend.stripHTML
 import com.ichi2.anki.cardviewer.SingleCardSide
-import com.ichi2.anki.cardviewer.TypeAnswer
 import com.ichi2.anki.common.time.TimeManager
 import com.ichi2.anki.learning.DailyItem
 import com.ichi2.anki.learning.DailyItems.dailyItem
 import com.ichi2.anki.learning.LearningSettings
+import com.ichi2.anki.learning.compare.ExpectedAnswers
+import com.ichi2.anki.learning.compare.ExpectedAnswers.expectedAnswers
 import com.ichi2.anki.learning.compare.TolerantComparison
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.Collection
@@ -158,21 +158,15 @@ object CardNotifier {
         typed: String,
     ) {
         val learningSettings = LearningSettings.from(context)
-        val (expected, variants) =
+        val expected =
             try {
-                withCol {
-                    val card = getCard(state.card.cardId)
-                    val typeAnswer = TypeAnswer(useInputTag = false, autoFocus = false, tolerantComparison = TolerantComparison.Options())
-                    typeAnswer.updateInfo(this, card, context.resources)
-                    val fromTypeField = typeAnswer.correct?.let { stripHTML(it).trim() }?.takeIf { it.isNotEmpty() }
-                    (fromTypeField ?: firstLine(state.answerText)) to typeAnswer.acceptedVariants
-                }
+                withCol { expectedAnswers(getCard(state.card.cardId), context.resources, state.answerText) }
             } catch (e: BackendNotFoundException) {
-                firstLine(state.answerText) to emptyList()
+                listOf(ExpectedAnswers.firstLine(state.answerText))
             }
         val result =
             TolerantComparison.compareBest(
-                listOf(expected) + variants,
+                expected,
                 typed,
                 TolerantComparison.Options(ignoreAccents = learningSettings.ignoreAccents),
             )
@@ -203,13 +197,6 @@ object CardNotifier {
             }
         showAnswer(context, state, feedback)
     }
-
-    private fun firstLine(text: String) =
-        text
-            .lineSequence()
-            .map { it.trim() }
-            .firstOrNull { it.isNotEmpty() }
-            .orEmpty()
 
     /** Sends the quote of the day, from the notes of the Quote note type */
     suspend fun showDailyQuote(context: Context): Boolean {

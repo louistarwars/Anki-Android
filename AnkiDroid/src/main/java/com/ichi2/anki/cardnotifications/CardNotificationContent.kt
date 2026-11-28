@@ -104,7 +104,6 @@ class CardNotificationContent(
          * Converts the HTML of a card side to readable text: `<style>`/`<script>` and tags are removed,
          * entities are decoded, block elements and `<br>` become line breaks.
          */
-        @VisibleForTesting
         fun htmlToPlainText(html: String): String {
             val withLineBreaks =
                 html
@@ -124,7 +123,6 @@ class CardNotificationContent(
          * The study screen shows the answer below the question (`{{FrontSide}}<hr id=answer>`):
          * for the text of the answer, only keep what follows `<hr id=answer>`.
          */
-        @VisibleForTesting
         fun answerWithoutQuestion(answerHtml: String): String = answerHtml.replaceFirst(answerSeparatorRegex, "")
 
         /** Whether [html] contains elements which plain text can't show: images or MathJax */
