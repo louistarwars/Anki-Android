@@ -47,7 +47,7 @@
     <string name="learning_tolerant_typing_summary">Ignores case and punctuation, accepts small typos, shows forgotten words, a score and a suggested grade</string>
     <string name="learning_ignore_accents_title" maxLength="41">Ignore accents</string>
 
-    <string name="learning_category_review" maxLength="41">Reviewing</string>
+    <string name="learning_category_review" maxLength="41">Review aids</string>
     <string name="learning_card_notifications_link_summary">Reply from the notification, a deck per time of day, short cards only, quote of the day</string>
     <string name="learning_hands_free_title" maxLength="41">Hands-free review</string>
     <string name="learning_hands_free_summary">Cards are read aloud, and you grade them with your voice: for the car or a walk</string>
@@ -70,7 +70,6 @@
     <string name="learning_note_type_added">Note type added: %s</string>
     <string name="learning_starter_added">%1$d notes added to ‘%2$s’</string>
     <string name="learning_starter_already_added">These notes were already added</string>
-    <string name="learning_requires_quote_note_type">Enable the Quote note type first</string>
     <string name="learning_typed_extra_words" comment="After a typed answer. %s is the list of typed words which aren't in the answer">Extra words: %s</string>
     <string name="learning_typed_score" comment="After a typed answer. %1$d is a percentage, %2$s a button name (Again, Hard, Good)">Score %1$d%% · suggested grade: %2$s</string>
     <string name="learning_hub_empty">Enable learning tools in the settings to see them here</string>
@@ -125,7 +124,7 @@
     <string name="learning_reader_hint">Words of your cards are in colour. Tap a word to see it and add it to your cards</string>
     <!-- Hands-free review -->
     <string name="learning_hands_free_start" maxLength="28">Start</string>
-    <string name="learning_hands_free_stop" maxLength="28">Stop</string>
+    <string name="learning_hands_free_stop" maxLength="28">Stop the review</string>
     <string name="learning_hands_free_deck" comment="%s is a deck name">Deck: %s</string>
     <string name="learning_hands_free_intro">The question is read aloud: say your answer. After the answer, say ‘again’, ‘hard’, ‘good’ or ‘easy’. Say ‘repeat’ to hear the question again, ‘I don’t know’ to hear the answer, ‘stop’ to stop</string>
     <string name="learning_hands_free_no_recognition">Speech recognition isn’t available on this device: the cards are read aloud, grade them with the buttons</string>
@@ -137,7 +136,6 @@
     <string name="learning_hands_free_finished">No more cards for today in this deck</string>
     <string name="learning_hands_free_heard" comment="%s is what the speech recognition understood">You said: %s</string>
     <string name="learning_hands_free_score" comment="%d is a percentage">Score: %d%%</string>
-    <string name="learning_hands_free_show_answer" maxLength="28">Show answer</string>
     <string name="learning_hands_free_listen_again" maxLength="28">Listen again</string>
     <string name="learning_hands_free_say_correct" comment="Read aloud after a correct answer">Correct!</string>
     <string name="learning_hands_free_say_almost" comment="Read aloud after an answer which is almost correct">Almost.</string>
@@ -202,7 +200,6 @@
     <string name="learning_dashboard_by_movement">By literary movement</string>
     <string name="learning_dashboard_weakest" comment="%s is an author, a work or a theme">To review first: %s</string>
     <string name="learning_dashboard_mastery_explanation">Mastery: cards with an interval of 21 days or more. Suspended cards aren’t counted</string>
-    <string name="learning_dashboard_english">English</string>
     <plurals name="learning_dashboard_words_acquired">
         <item quantity="one">%d word acquired</item>
         <item quantity="other">%d words acquired</item>

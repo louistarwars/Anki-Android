@@ -192,7 +192,7 @@ private fun CurrentCard(
     }
     if (!controller.answerShown) {
         Row {
-            OutlinedButton(onClick = controller::reveal) { Text(stringResource(CommonString.learning_hands_free_show_answer)) }
+            OutlinedButton(onClick = controller::reveal) { Text(stringResource(CommonString.show_answer)) }
         }
     } else {
         GradeButtons(onGrade = controller::grade, intervals = card.intervals, modifier = Modifier.fillMaxWidth())

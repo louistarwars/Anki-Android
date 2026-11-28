@@ -208,7 +208,7 @@ private fun MasteryRow(
 
 @Composable
 private fun EnglishCard(english: EnglishProgress) {
-    DashboardCard(stringResource(CommonString.learning_dashboard_english)) {
+    DashboardCard(stringResource(CommonString.learning_category_english)) {
         Text(pluralStringResource(CommonPlurals.learning_dashboard_words_acquired, english.acquired, english.acquired))
         Text(
             pluralStringResource(CommonPlurals.learning_dashboard_words_learning, english.learning, english.learning),

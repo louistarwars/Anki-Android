@@ -27,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -49,6 +50,7 @@ class IdeasFragment : LearningComposeFragment() {
     @Composable
     override fun Content() {
         val context = LocalContext.current
+        val resources = LocalResources.current
         val scope = rememberCoroutineScope()
         val snackbar = remember { SnackbarHostState() }
         var quotes by remember { mutableStateOf<List<QuoteRef>?>(null) }
@@ -72,7 +74,7 @@ class IdeasFragment : LearningComposeFragment() {
                 TextButton(onClick = {
                     scope.launch {
                         val result = withCol { syncIdeaNotes() }
-                        snackbar.showSnackbar(context.getString(CommonString.learning_ideas_synced, result.added, result.updated))
+                        snackbar.showSnackbar(resources.getString(CommonString.learning_ideas_synced, result.added, result.updated))
                     }
                 }) { Text(stringResource(CommonString.learning_ideas_sync)) }
             },

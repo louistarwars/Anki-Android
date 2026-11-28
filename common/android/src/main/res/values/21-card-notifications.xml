@@ -44,7 +44,7 @@
     <string name="card_notifications_card_sent">A card was sent to your notifications</string>
     <string name="card_notifications_nothing_due">No card is due in this deck right now</string>
     <!-- More options -->
-    <string name="card_notifications_category_more" maxLength="41">More options</string>
+    <string name="card_notifications_category_more" maxLength="41">Other options</string>
     <string name="card_notifications_reply_title" maxLength="41">Reply by typing</string>
     <string name="card_notifications_reply_summary">A ‘Reply’ button lets you type the answer in the notification: it is corrected word by word</string>
     <string name="card_notifications_reply_action" maxLength="20">Reply</string>
@@ -66,7 +66,6 @@
     <string name="card_notifications_max_length_80">80 characters</string>
     <string name="card_notifications_max_length_150">150 characters</string>
     <string name="card_notifications_max_length_300">300 characters</string>
-    <string name="card_notifications_category_daily_quote" maxLength="41">Quote of the day</string>
     <string name="card_notifications_daily_quote_title" maxLength="41">Send a quote every day</string>
     <string name="card_notifications_daily_quote_summary">A quote from your Quote notes, to read, at the chosen time</string>
     <string name="card_notifications_daily_quote_hour_title" maxLength="41">Time of the quote</string>

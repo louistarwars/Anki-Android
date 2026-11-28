@@ -57,7 +57,7 @@ object VoiceCommands {
     /** Lowercase, without accents and punctuation */
     fun normalize(text: String): String =
         Normalizer
-            .normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
+            .normalize(text.lowercase(), Normalizer.Form.NFD)
             .replace(Regex("\\p{Mn}+"), "")
             .replace(Regex("[^a-z0-9]+"), " ")
             .trim()

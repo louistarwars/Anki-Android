@@ -14,8 +14,8 @@ import com.ichi2.anki.CommonString
 import com.ichi2.anki.R
 import com.ichi2.anki.SingleFragmentActivity
 import com.ichi2.anki.common.permissions.hasPermission
-import com.ichi2.anki.common.time.TimeManager
 import com.ichi2.anki.launchCatchingTask
+import com.ichi2.anki.learning.LearningClock
 import com.ichi2.anki.learning.LearningComponents
 import com.ichi2.anki.learning.LearningFeature
 import com.ichi2.anki.learning.LearningSettings
@@ -27,9 +27,7 @@ import com.ichi2.anki.learning.notetypes.StarterPack
 import com.ichi2.anki.learning.notetypes.addStarterPack
 import com.ichi2.anki.learning.notetypes.installLearningNoteType
 import com.ichi2.anki.snackbar.showSnackbar
-import java.time.Instant
 import java.time.LocalDate
-import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
@@ -64,6 +62,10 @@ class LearningToolsSettingsFragment : SettingsFragment() {
         setupStarterPack(R.string.learning_dissertation_starter_key, StarterPack.ESSAYS)
         setupStarterPack(R.string.learning_english_starter_key, StarterPack.ENGLISH)
         setupExamPreferences()
+        requirePreference<ListPreference>(R.string.learning_daily_goal_key).setSummaryProvider { preference ->
+            val goal = preference as ListPreference
+            if (goal.value == "0") goal.entry else getString(CommonString.learning_daily_goal_summary, goal.entry)
+        }
     }
 
     override fun onSharedPreferenceChanged(
@@ -127,7 +129,7 @@ class LearningToolsSettingsFragment : SettingsFragment() {
         }
         updateDateSummary()
         datePreference.setOnPreferenceClickListener {
-            val today = LocalDate.ofInstant(Instant.ofEpochMilli(TimeManager.time.intTimeMS()), ZoneId.systemDefault())
+            val today = LearningClock.today()
             val initial = LearningSettings.from(requireContext()).examDate ?: today.plusMonths(1)
             DatePickerDialog(
                 requireContext(),
@@ -148,7 +150,7 @@ class LearningToolsSettingsFragment : SettingsFragment() {
         deckPreference.entries = emptyArray()
         deckPreference.entryValues = emptyArray()
         launchCatchingTask {
-            val decks = withCol { decks.allNamesAndIds(skipEmptyDefault = true) }
+            val decks = withCol { decks.allNamesAndIds(skipEmptyDefault = true, includeFiltered = false) }
             if (!isAdded) return@launchCatchingTask
             deckPreference.entries = decks.map { it.name }.toTypedArray()
             deckPreference.entryValues = decks.map { it.id.toString() }.toTypedArray()

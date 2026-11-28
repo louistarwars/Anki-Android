@@ -119,7 +119,7 @@
             android:title="@string/card_notifications_max_length_title"
             app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
-    <PreferenceCategory android:title="@string/card_notifications_category_daily_quote">
+    <PreferenceCategory android:title="@string/learning_quote_of_the_day">
         <SwitchPreferenceCompat
             android:defaultValue="false"
             android:key="@string/card_notifications_daily_quote_key"

@@ -19,6 +19,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.ichi2.anki.CollectionManager.withCol
@@ -42,6 +43,7 @@ class AddEnglishWordFragment : LearningComposeFragment() {
     @Composable
     override fun Content() {
         val context = LocalContext.current
+        val resources = LocalResources.current
         val scope = rememberCoroutineScope()
         val snackbar = remember { SnackbarHostState() }
         val settings = remember { LearningSettings.from(context) }
@@ -70,7 +72,7 @@ class AddEnglishWordFragment : LearningComposeFragment() {
                 dictionaryEnabled = settings.isEnabled(LearningFeature.DICTIONARY),
                 onAdded = { word, deck ->
                     known = known + EnglishWords.normalize(word)
-                    scope.launch { snackbar.showSnackbar(context.getString(CommonString.learning_word_added, word, deck)) }
+                    scope.launch { snackbar.showSnackbar(resources.getString(CommonString.learning_word_added, word, deck)) }
                 },
                 modifier =
                     Modifier

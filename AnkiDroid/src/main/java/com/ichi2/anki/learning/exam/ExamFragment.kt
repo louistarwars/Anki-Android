@@ -27,6 +27,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -52,6 +53,7 @@ class ExamFragment : LearningComposeFragment() {
     @Composable
     override fun Content() {
         val context = LocalContext.current
+        val resources = LocalResources.current
         val scope = rememberCoroutineScope()
         val snackbar = remember { SnackbarHostState() }
         val settings = remember { LearningSettings.from(context) }
@@ -108,16 +110,16 @@ class ExamFragment : LearningComposeFragment() {
                                 scope.launch {
                                     withCol { applyExamPlan(current) }
                                     snackbar.showSnackbar(
-                                        context.getString(CommonString.learning_exam_applied, current.recommendedNewPerDay),
+                                        resources.getString(CommonString.learning_exam_applied, current.recommendedNewPerDay),
                                     )
                                     reload++
                                 }
                             },
                             onRevise = {
                                 scope.launch {
-                                    val name = context.getString(CommonString.learning_exam_revision_deck)
+                                    val name = resources.getString(CommonString.learning_exam_revision_deck)
                                     val (_, cards) = withCol { createRevisionDeck(current, name) }
-                                    snackbar.showSnackbar(context.getString(CommonString.learning_exam_revision_created, name, cards))
+                                    snackbar.showSnackbar(resources.getString(CommonString.learning_exam_revision_created, name, cards))
                                 }
                             },
                         )

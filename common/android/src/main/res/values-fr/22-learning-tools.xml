@@ -46,7 +46,7 @@
     <string name="learning_tolerant_typing_summary">Ignore les majuscules et la ponctuation, accepte les petites fautes de frappe, montre les mots oubliés, un score et une note suggérée</string>
     <string name="learning_ignore_accents_title">Ignorer les accents</string>
 
-    <string name="learning_category_review">Révision</string>
+    <string name="learning_category_review">Aides à la révision</string>
     <string name="learning_card_notifications_link_summary">Répondre depuis la notification, un paquet par moment de la journée, cartes courtes uniquement, citation du jour</string>
     <string name="learning_hands_free_title">Révision mains libres</string>
     <string name="learning_hands_free_summary">Les cartes sont lues à voix haute et vous les notez à la voix : en voiture ou en marchant</string>
@@ -69,7 +69,6 @@
     <string name="learning_note_type_added">Type de note ajouté : %s</string>
     <string name="learning_starter_added">%1$d notes ajoutées à « %2$s »</string>
     <string name="learning_starter_already_added">Ces notes ont déjà été ajoutées</string>
-    <string name="learning_requires_quote_note_type">Activez d’abord le type de note Citation</string>
     <string name="learning_typed_extra_words">Mots en trop : %s</string>
     <string name="learning_typed_score">Score %1$d %% · note suggérée : %2$s</string>
     <string name="learning_hub_empty">Activez des outils dans les paramètres pour les voir ici</string>
@@ -122,7 +121,7 @@
     <string name="learning_reader_hint">Les mots de vos cartes sont en couleur. Touchez un mot pour le voir et l’ajouter à vos cartes</string>
     <!-- Hands-free review -->
     <string name="learning_hands_free_start">Démarrer</string>
-    <string name="learning_hands_free_stop">Arrêter</string>
+    <string name="learning_hands_free_stop">Arrêter la révision</string>
     <string name="learning_hands_free_deck">Paquet : %s</string>
     <string name="learning_hands_free_intro">La question est lue à voix haute : dites votre réponse. Après la réponse, dites « encore », « difficile », « bien » ou « facile ». Dites « répète » pour réentendre la question, « je ne sais pas » pour entendre la réponse, « stop » pour arrêter</string>
     <string name="learning_hands_free_no_recognition">La reconnaissance vocale n’est pas disponible sur cet appareil : les cartes sont lues à voix haute, notez-les avec les boutons</string>
@@ -134,7 +133,6 @@
     <string name="learning_hands_free_finished">Plus de cartes pour aujourd’hui dans ce paquet</string>
     <string name="learning_hands_free_heard">Vous avez dit : %s</string>
     <string name="learning_hands_free_score">Score : %d %%</string>
-    <string name="learning_hands_free_show_answer">Voir la réponse</string>
     <string name="learning_hands_free_listen_again">Réécouter</string>
     <string name="learning_hands_free_say_correct">Correct !</string>
     <string name="learning_hands_free_say_almost">Presque.</string>
@@ -199,7 +197,6 @@
     <string name="learning_dashboard_by_movement">Par mouvement littéraire</string>
     <string name="learning_dashboard_weakest">À revoir en priorité : %s</string>
     <string name="learning_dashboard_mastery_explanation">Maîtrise : cartes avec un intervalle de 21 jours ou plus. Les cartes suspendues ne sont pas comptées</string>
-    <string name="learning_dashboard_english">Anglais</string>
     <plurals name="learning_dashboard_words_acquired">
         <item quantity="one">%d mot acquis</item>
         <item quantity="other">%d mots acquis</item>

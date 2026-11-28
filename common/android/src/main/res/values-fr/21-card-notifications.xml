@@ -41,7 +41,7 @@
     <string name="card_notifications_grading_failed">La carte n’a pas pu être notée. Ouvrez AnkiDroid pour la réviser</string>
     <string name="card_notifications_card_sent">Une carte a été envoyée dans vos notifications</string>
     <string name="card_notifications_nothing_due">Aucune carte n’est due dans ce paquet pour le moment</string>
-    <string name="card_notifications_category_more">Plus d’options</string>
+    <string name="card_notifications_category_more">Autres options</string>
     <string name="card_notifications_reply_title">Répondre en tapant</string>
     <string name="card_notifications_reply_summary">Un bouton « Répondre » permet de taper la réponse dans la notification : elle est corrigée mot à mot</string>
     <string name="card_notifications_reply_action">Répondre</string>
@@ -63,7 +63,6 @@
     <string name="card_notifications_max_length_80">80 caractères</string>
     <string name="card_notifications_max_length_150">150 caractères</string>
     <string name="card_notifications_max_length_300">300 caractères</string>
-    <string name="card_notifications_category_daily_quote">Citation du jour</string>
     <string name="card_notifications_daily_quote_title">Envoyer une citation chaque jour</string>
     <string name="card_notifications_daily_quote_summary">Une citation de vos notes Citation, à lire, à l’heure choisie</string>
     <string name="card_notifications_daily_quote_hour_title">Heure de la citation</string>

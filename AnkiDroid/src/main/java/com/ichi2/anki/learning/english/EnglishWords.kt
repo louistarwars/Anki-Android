@@ -2,7 +2,7 @@
 
 package com.ichi2.anki.learning.english
 
-import android.text.TextUtils
+import androidx.core.text.htmlEncode
 import com.google.protobuf.kotlin.toByteString
 import com.ichi2.anki.backend.stripHTML
 import com.ichi2.anki.learning.compare.TolerantComparison
@@ -52,9 +52,9 @@ object EnglishWords {
         context: String,
         word: String,
     ): String {
-        val escaped = TextUtils.htmlEncode(context)
+        val escaped = context.htmlEncode()
         if (word.isBlank()) return escaped
-        val pattern = Regex("(?i)\\b" + Regex.escape(TextUtils.htmlEncode(word)) + "\\b")
+        val pattern = Regex("(?i)\\b" + Regex.escape(word.htmlEncode()) + "\\b")
         return escaped.replace(pattern) { "<b>${it.value}</b>" }
     }
 
@@ -68,14 +68,14 @@ object EnglishWords {
     ): NoteId {
         val (notetype, _) = installLearningNoteType(LearningNoteTypes.ENGLISH_VOCABULARY)
         val note = newNote(notetype)
-        note.setItem("Anglais", TextUtils.htmlEncode(draft.word.trim()))
+        note.setItem("Anglais", draft.word.trim().htmlEncode())
         val definitions = draft.entry?.definitionsText.orEmpty()
-        note.setItem("Français", TextUtils.htmlEncode(draft.translation.trim().ifEmpty { definitions }))
-        draft.entry?.phonetic?.let { note.setItem("Phonétique", TextUtils.htmlEncode(it)) }
+        note.setItem("Français", (draft.translation.trim().ifEmpty { definitions }).htmlEncode())
+        draft.entry?.phonetic?.let { note.setItem("Phonétique", it.htmlEncode()) }
         val example = draft.context.ifBlank { draft.entry?.firstExample.orEmpty() }
         if (example.isNotBlank()) note.setItem("Exemple", highlight(example, draft.word))
         if (draft.translation.isNotBlank() && definitions.isNotEmpty()) {
-            note.setItem("Notes", TextUtils.htmlEncode(definitions).replace("\n", "<br>"))
+            note.setItem("Notes", definitions.htmlEncode().replace("\n", "<br>"))
         }
         draft.audio?.let { (name, bytes) ->
             val fileName = media.writeData(name, bytes.toByteString())

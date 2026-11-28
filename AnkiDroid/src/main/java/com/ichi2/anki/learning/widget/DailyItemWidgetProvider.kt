@@ -21,6 +21,7 @@ import com.ichi2.anki.learning.DailyItem
 import com.ichi2.anki.learning.DailyItems.dailyItem
 import com.ichi2.anki.learning.LearningFeature
 import com.ichi2.anki.learning.LearningSettings
+import com.ichi2.widget.getAppWidgetManager
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
@@ -56,7 +57,7 @@ class DailyItemWidgetProvider : AppWidgetProvider() {
     companion object {
         /** Updates all the widgets, for example when the option changes */
         fun updateAll(context: Context) {
-            val manager = AppWidgetManager.getInstance(context) ?: return
+            val manager = getAppWidgetManager(context) ?: return
             val ids = manager.getAppWidgetIds(ComponentName(context, DailyItemWidgetProvider::class.java))
             if (ids.isEmpty()) return
             applicationScope.launch {

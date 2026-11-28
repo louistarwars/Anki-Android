@@ -2,7 +2,7 @@
 
 package com.ichi2.anki.learning.ideas
 
-import android.text.TextUtils
+import androidx.core.text.htmlEncode
 import com.ichi2.anki.backend.stripHTML
 import com.ichi2.anki.learning.compare.TolerantComparison
 import com.ichi2.anki.learning.notetypes.LearningNoteTypes
@@ -10,6 +10,7 @@ import com.ichi2.anki.learning.notetypes.findLearningNoteType
 import com.ichi2.anki.learning.notetypes.installLearningNoteType
 import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.libanki.NoteId
+import timber.log.Timber
 
 /** A note of the Quote note type, as text */
 data class QuoteRef(
@@ -132,8 +133,8 @@ object IdeasNetwork {
         buildString {
             append("<ul class=\"citations\">")
             for (quote in quotes) {
-                append("<li>").append(TextUtils.htmlEncode(quote.quote))
-                if (quote.source.isNotEmpty()) append(" — <i>").append(TextUtils.htmlEncode(quote.source)).append("</i>")
+                append("<li>").append(quote.quote.htmlEncode())
+                if (quote.source.isNotEmpty()) append(" — <i>").append(quote.source.htmlEncode()).append("</i>")
                 append("</li>")
             }
             append("</ul>")
@@ -158,19 +159,19 @@ object IdeasNetwork {
             val note = existing[key(group.idea)]
             if (note == null) {
                 val newNote = newNote(ideaType)
-                newNote.setItem("Idée", TextUtils.htmlEncode(group.idea))
-                newNote.setItem("Thème", TextUtils.htmlEncode(themes))
+                newNote.setItem("Idée", group.idea.htmlEncode())
+                newNote.setItem("Thème", themes.htmlEncode())
                 newNote.setItem("Citations", citations)
                 newNote.addTag(IDEAS_TAG)
                 addNote(newNote, deckId)
                 added++
-            } else if (note.getItem("Citations") != citations || note.getItem("Thème") != TextUtils.htmlEncode(themes)) {
+            } else if (note.getItem("Citations") != citations || note.getItem("Thème") != themes.htmlEncode()) {
                 note.setItem("Citations", citations)
-                note.setItem("Thème", TextUtils.htmlEncode(themes))
+                note.setItem("Thème", themes.htmlEncode())
                 toUpdate += note
             }
         }
-        if (toUpdate.isNotEmpty()) updateNotes(toUpdate)
+        if (toUpdate.isNotEmpty()) updateNotes(toUpdate).also { Timber.i("idea notes updated: %d", toUpdate.size) }
         return IdeaSyncResult(added, toUpdate.size)
     }
 

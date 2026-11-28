@@ -94,13 +94,14 @@ jobs:
           version=$(sed -nE 's/^ *versionName = "(.*)"/\1/p' AnkiDroid/build.gradle.kts | head -1)
           tag="card-notifications-${GITHUB_RUN_NUMBER}"
           cat > notes.md <<NOTES
-          AnkiDroid ${version} with **card notifications**, built from \`${GITHUB_SHA::8}\` on \`${GITHUB_REF_NAME}\`.
+          AnkiDroid ${version} with **card notifications** and the **French & English learning tools**, built from \`${GITHUB_SHA::8}\` on \`${GITHUB_REF_NAME}\`.
 
           **Which file?** Almost all phones: \`AnkiDroid-card-notifications-arm64-v8a.apk\`.
           Very old phones (32-bit): \`armeabi-v7a\`. Emulators/Chromebooks: \`x86_64\`.
 
           It is installed next to the official AnkiDroid, with a red icon: it has its own collection.
-          Sync with AnkiWeb to get your cards, then enable *Settings › Card notifications*.
+          Sync with AnkiWeb to get your cards, then enable *Settings › Card notifications* and the tools of
+          *Settings › French & English* (all disabled by default).
 
           This is a debug build of a personal fork, not an official AnkiDroid release.
           NOTES

@@ -152,7 +152,6 @@
             android:entries="@array/learning_daily_goal_labels"
             android:entryValues="@array/learning_daily_goal_values"
             android:key="@string/learning_daily_goal_key"
-            android:title="@string/learning_daily_goal_title"
-            app:useSimpleSummaryProvider="true" />
+            android:title="@string/learning_daily_goal_title" />
     </PreferenceCategory>
 </PreferenceScreen>
