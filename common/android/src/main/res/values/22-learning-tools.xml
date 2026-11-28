@@ -176,7 +176,6 @@
     <string name="learning_exam_revision_deck" comment="Name of a filtered deck">Revision before the exam</string>
     <string name="learning_exam_revision_created" comment="%1$s is a deck name, %2$d a number of cards">‘%1$s’: %2$d cards</string>
     <!-- Progress dashboard -->
-    <string name="learning_dashboard_today">Today</string>
     <plurals name="learning_dashboard_reviews_today">
         <item quantity="one">%d review today</item>
         <item quantity="other">%d reviews today</item>

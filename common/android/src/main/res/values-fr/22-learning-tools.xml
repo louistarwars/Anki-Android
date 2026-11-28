@@ -173,7 +173,6 @@
     <string name="learning_exam_revision_deck">Révision avant l’examen</string>
     <string name="learning_exam_revision_created">« %1$s » : %2$d cartes</string>
     <!-- Progress dashboard -->
-    <string name="learning_dashboard_today">Aujourd’hui</string>
     <plurals name="learning_dashboard_reviews_today">
         <item quantity="one">%d révision aujourd’hui</item>
         <item quantity="other">%d révisions aujourd’hui</item>

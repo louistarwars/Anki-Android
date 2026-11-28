@@ -32,6 +32,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.CommonPlurals
 import com.ichi2.anki.CommonString
@@ -102,7 +103,7 @@ private fun ActivityCard(
     activity: ReviewActivity,
     dailyGoal: Int?,
 ) {
-    DashboardCard(stringResource(CommonString.learning_dashboard_today)) {
+    DashboardCard(TR.statisticsTodayTitle()) {
         Text(pluralStringResource(CommonPlurals.learning_dashboard_reviews_today, activity.today, activity.today))
         if (dailyGoal != null && dailyGoal > 0) {
             LinearProgressIndicator(
