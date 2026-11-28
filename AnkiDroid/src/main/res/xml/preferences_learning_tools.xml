@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/learning_tools_title"
+    android:key="@string/pref_learning_tools_screen_key">
+    <Preference
+        android:key="@string/learning_open_hub_key"
+        android:title="@string/learning_open_hub_title"
+        android:summary="@string/learning_open_hub_summary" />
+
+    <PreferenceCategory android:title="@string/learning_category_quotes">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_quote_note_type_key"
+            android:title="@string/learning_quote_note_type_title"
+            android:summary="@string/learning_quote_note_type_summary" />
+        <Preference
+            android:dependency="@string/learning_quote_note_type_key"
+            android:key="@string/learning_quote_starter_key"
+            android:title="@string/learning_quote_starter_title"
+            android:summary="@string/learning_quote_starter_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_progressive_key"
+            android:title="@string/learning_progressive_title"
+            android:summary="@string/learning_progressive_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_first_letters_key"
+            android:title="@string/learning_first_letters_title"
+            android:summary="@string/learning_first_letters_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_recitation_key"
+            android:title="@string/learning_recitation_title"
+            android:summary="@string/learning_recitation_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_ideas_key"
+            android:title="@string/learning_ideas_title"
+            android:summary="@string/learning_ideas_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_dissertation_key"
+            android:title="@string/learning_dissertation_title"
+            android:summary="@string/learning_dissertation_summary" />
+        <Preference
+            android:dependency="@string/learning_dissertation_key"
+            android:key="@string/learning_dissertation_starter_key"
+            android:title="@string/learning_dissertation_starter_title"
+            android:summary="@string/learning_dissertation_starter_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/learning_category_english">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_english_note_type_key"
+            android:title="@string/learning_english_note_type_title"
+            android:summary="@string/learning_english_note_type_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_english_traps_key"
+            android:title="@string/learning_english_traps_title"
+            android:summary="@string/learning_english_traps_summary" />
+        <Preference
+            android:dependency="@string/learning_english_traps_key"
+            android:key="@string/learning_english_starter_key"
+            android:title="@string/learning_english_starter_title"
+            android:summary="@string/learning_english_starter_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_pronunciation_key"
+            android:title="@string/learning_pronunciation_title"
+            android:summary="@string/learning_pronunciation_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_share_to_card_key"
+            android:title="@string/learning_share_to_card_title"
+            android:summary="@string/learning_share_to_card_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_dictionary_key"
+            android:title="@string/learning_dictionary_title"
+            android:summary="@string/learning_dictionary_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_reader_key"
+            android:title="@string/learning_reader_title"
+            android:summary="@string/learning_reader_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/learning_category_typing">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_tolerant_typing_key"
+            android:title="@string/learning_tolerant_typing_title"
+            android:summary="@string/learning_tolerant_typing_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:dependency="@string/learning_tolerant_typing_key"
+            android:key="@string/learning_ignore_accents_key"
+            android:title="@string/learning_ignore_accents_title" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/learning_category_review">
+        <Preference
+            android:key="@string/learning_card_notifications_link_key"
+            android:title="@string/card_notifications_title"
+            android:summary="@string/learning_card_notifications_link_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_hands_free_key"
+            android:title="@string/learning_hands_free_title"
+            android:summary="@string/learning_hands_free_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_widget_key"
+            android:title="@string/learning_widget_title"
+            android:summary="@string/learning_widget_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="@string/learning_category_progress">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_exam_key"
+            android:title="@string/learning_exam_title"
+            android:summary="@string/learning_exam_summary" />
+        <Preference
+            android:dependency="@string/learning_exam_key"
+            android:key="@string/learning_exam_date_key"
+            android:title="@string/learning_exam_date_title" />
+        <ListPreference
+            android:dependency="@string/learning_exam_key"
+            android:key="@string/learning_exam_deck_key"
+            android:title="@string/learning_exam_deck_title"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="@string/learning_exam_key"
+            android:key="@string/learning_exam_adjust_key"
+            android:title="@string/learning_exam_adjust_title"
+            android:summary="@string/learning_exam_adjust_summary" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/learning_dashboard_key"
+            android:title="@string/learning_dashboard_title"
+            android:summary="@string/learning_dashboard_summary" />
+        <ListPreference
+            android:defaultValue="0"
+            android:dependency="@string/learning_dashboard_key"
+            android:entries="@array/learning_daily_goal_labels"
+            android:entryValues="@array/learning_daily_goal_values"
+            android:key="@string/learning_daily_goal_key"
+            android:title="@string/learning_daily_goal_title"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+</PreferenceScreen>

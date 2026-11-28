@@ -1,0 +1,277 @@
+{
+ "deck": "Anglais::Faux amis",
+ "noteType": "false_friend",
+ "tag": "ankidroid_starter::faux_amis",
+ "notes": [
+  {
+   "fields": {
+    "Anglais": "actually",
+    "Vrai sens": "en fait, en réalité",
+    "Piège": "actuellement (= currently)",
+    "Exemple": "Actually, I’ve never been to London.",
+    "Traduction": "En fait, je ne suis jamais allé à Londres."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "eventually",
+    "Vrai sens": "finalement, à la longue",
+    "Piège": "éventuellement (= possibly)",
+    "Exemple": "He eventually found a job.",
+    "Traduction": "Il a fini par trouver un travail."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "library",
+    "Vrai sens": "bibliothèque",
+    "Piège": "librairie (= bookshop)",
+    "Exemple": "I borrowed this book from the library.",
+    "Traduction": "J’ai emprunté ce livre à la bibliothèque."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "sensible",
+    "Vrai sens": "raisonnable, sensé",
+    "Piège": "sensible (= sensitive)",
+    "Exemple": "That’s a sensible decision.",
+    "Traduction": "C’est une décision raisonnable."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to attend",
+    "Vrai sens": "assister à",
+    "Piège": "attendre (= to wait)",
+    "Exemple": "She attended the meeting.",
+    "Traduction": "Elle a assisté à la réunion."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to achieve",
+    "Vrai sens": "accomplir, atteindre",
+    "Piège": "achever (= to finish)",
+    "Exemple": "He achieved his goal.",
+    "Traduction": "Il a atteint son objectif."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "currently",
+    "Vrai sens": "actuellement",
+    "Piège": "couramment (= fluently)",
+    "Exemple": "She is currently in Paris.",
+    "Traduction": "Elle est actuellement à Paris."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "deception",
+    "Vrai sens": "tromperie",
+    "Piège": "déception (= disappointment)",
+    "Exemple": "The deal was based on deception.",
+    "Traduction": "L’accord reposait sur une tromperie."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "injury",
+    "Vrai sens": "blessure",
+    "Piège": "injure (= insult)",
+    "Exemple": "He missed the match because of an injury.",
+    "Traduction": "Il a manqué le match à cause d’une blessure."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "lecture",
+    "Vrai sens": "conférence, cours magistral",
+    "Piège": "lecture (= reading)",
+    "Exemple": "The lecture lasted two hours.",
+    "Traduction": "Le cours a duré deux heures."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "coin",
+    "Vrai sens": "pièce de monnaie",
+    "Piège": "coin (= corner)",
+    "Exemple": "I found a coin on the floor.",
+    "Traduction": "J’ai trouvé une pièce par terre."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to demand",
+    "Vrai sens": "exiger",
+    "Piège": "demander (= to ask)",
+    "Exemple": "They demanded an apology.",
+    "Traduction": "Ils ont exigé des excuses."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "chance",
+    "Vrai sens": "occasion, possibilité",
+    "Piège": "chance (= luck)",
+    "Exemple": "There is a chance of rain.",
+    "Traduction": "Il est possible qu’il pleuve."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "large",
+    "Vrai sens": "grand",
+    "Piège": "large (= wide)",
+    "Exemple": "They live in a large house.",
+    "Traduction": "Ils vivent dans une grande maison."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "journey",
+    "Vrai sens": "voyage, trajet",
+    "Piège": "journée (= day)",
+    "Exemple": "The journey took six hours.",
+    "Traduction": "Le trajet a duré six heures."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "sympathetic",
+    "Vrai sens": "compatissant, compréhensif",
+    "Piège": "sympathique (= nice, friendly)",
+    "Exemple": "She was very sympathetic when I lost my job.",
+    "Traduction": "Elle a été très compréhensive quand j’ai perdu mon travail."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to pretend",
+    "Vrai sens": "faire semblant",
+    "Piège": "prétendre (= to claim)",
+    "Exemple": "He pretended to be asleep.",
+    "Traduction": "Il a fait semblant de dormir."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to assist",
+    "Vrai sens": "aider",
+    "Piège": "assister à (= to attend)",
+    "Exemple": "Can I assist you?",
+    "Traduction": "Puis-je vous aider ?"
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "cave",
+    "Vrai sens": "grotte",
+    "Piège": "cave (= cellar)",
+    "Exemple": "They explored a cave by the sea.",
+    "Traduction": "Ils ont exploré une grotte au bord de la mer."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "fabric",
+    "Vrai sens": "tissu",
+    "Piège": "fabrique (= factory)",
+    "Exemple": "This fabric is very soft.",
+    "Traduction": "Ce tissu est très doux."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to resume",
+    "Vrai sens": "reprendre",
+    "Piège": "résumer (= to summarise)",
+    "Exemple": "The meeting will resume after lunch.",
+    "Traduction": "La réunion reprendra après le déjeuner."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "preservative",
+    "Vrai sens": "conservateur (alimentaire)",
+    "Piège": "préservatif (= condom)",
+    "Exemple": "This jam contains no preservatives.",
+    "Traduction": "Cette confiture ne contient pas de conservateurs."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "rude",
+    "Vrai sens": "impoli, grossier",
+    "Piège": "rude (= harsh, rough)",
+    "Exemple": "It’s rude to interrupt people.",
+    "Traduction": "C’est impoli d’interrompre les gens."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to rest",
+    "Vrai sens": "se reposer",
+    "Piège": "rester (= to stay)",
+    "Exemple": "You should rest a little.",
+    "Traduction": "Tu devrais te reposer un peu."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "agenda",
+    "Vrai sens": "ordre du jour",
+    "Piège": "agenda (= diary, planner)",
+    "Exemple": "What’s on the agenda today?",
+    "Traduction": "Qu’y a-t-il à l’ordre du jour aujourd’hui ?"
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "novel",
+    "Vrai sens": "roman",
+    "Piège": "nouvelle (= short story)",
+    "Exemple": "She wrote her first novel at 25.",
+    "Traduction": "Elle a écrit son premier roman à 25 ans."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "argument",
+    "Vrai sens": "dispute",
+    "Piège": "argument (= point, reason)",
+    "Exemple": "They had an argument about money.",
+    "Traduction": "Ils se sont disputés à propos d’argent."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to realize",
+    "Vrai sens": "se rendre compte",
+    "Piège": "réaliser (= to carry out)",
+    "Exemple": "I realized I was wrong.",
+    "Traduction": "Je me suis rendu compte que j’avais tort."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "issue",
+    "Vrai sens": "problème, question",
+    "Piège": "issue (= way out)",
+    "Exemple": "This is a serious issue.",
+    "Traduction": "C’est un problème sérieux."
+   }
+  },
+  {
+   "fields": {
+    "Anglais": "to support",
+    "Vrai sens": "soutenir",
+    "Piège": "supporter (= to put up with)",
+    "Exemple": "My parents always supported me.",
+    "Traduction": "Mes parents m’ont toujours soutenu."
+   }
+  }
+ ]
+}

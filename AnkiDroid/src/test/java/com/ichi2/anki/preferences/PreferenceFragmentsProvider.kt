@@ -31,6 +31,7 @@ class PreferenceFragmentsProvider : TestParameterValuesProvider() {
                 NotificationsSettingsFragment::class,
                 ScheduleRemindersFragment::class,
                 CardNotificationsSettingsFragment::class,
+                LearningToolsSettingsFragment::class,
                 AppearanceSettingsFragment::class,
                 CustomButtonsSettingsFragment::class,
                 ControlsSettingsFragment::class,

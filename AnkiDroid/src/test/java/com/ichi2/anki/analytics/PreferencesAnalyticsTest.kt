@@ -87,6 +87,35 @@ class PreferencesAnalyticsTest : RobolectricTest() {
             R.string.card_notifications_continue_key, // cardNotificationsContinue
             R.string.card_notifications_test_key, // cardNotificationsTest
             R.string.card_notifications_channel_settings_key, // cardNotificationsChannelSettings
+            // French & English learning tools: not reported
+            R.string.pref_learning_tools_screen_key,
+            R.string.learning_open_hub_key,
+            R.string.learning_quote_note_type_key,
+            R.string.learning_quote_starter_key,
+            R.string.learning_progressive_key,
+            R.string.learning_first_letters_key,
+            R.string.learning_recitation_key,
+            R.string.learning_ideas_key,
+            R.string.learning_dissertation_key,
+            R.string.learning_dissertation_starter_key,
+            R.string.learning_english_note_type_key,
+            R.string.learning_english_traps_key,
+            R.string.learning_english_starter_key,
+            R.string.learning_pronunciation_key,
+            R.string.learning_share_to_card_key,
+            R.string.learning_dictionary_key,
+            R.string.learning_reader_key,
+            R.string.learning_tolerant_typing_key,
+            R.string.learning_ignore_accents_key,
+            R.string.learning_card_notifications_link_key,
+            R.string.learning_hands_free_key,
+            R.string.learning_widget_key,
+            R.string.learning_exam_key,
+            R.string.learning_exam_date_key,
+            R.string.learning_exam_deck_key,
+            R.string.learning_exam_adjust_key,
+            R.string.learning_dashboard_key,
+            R.string.learning_daily_goal_key,
             // potential personal data
             R.string.sync_account_key, // syncAccount
             R.string.custom_sync_server_collection_url_key, // syncBaseUrl

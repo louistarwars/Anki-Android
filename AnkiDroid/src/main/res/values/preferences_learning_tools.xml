@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,DuplicateCrowdInStrings">
+    <!-- French & English learning tools: every feature is an option, disabled by default -->
+    <string name="pref_learning_tools_screen_key">learningToolsScreen</string>
+    <string name="learning_open_hub_key">learningOpenHub</string>
+    <!-- Quotes and ideas -->
+    <string name="learning_quote_note_type_key">learningQuoteNoteType</string>
+    <string name="learning_quote_starter_key">learningQuoteStarter</string>
+    <string name="learning_progressive_key">learningProgressiveMasking</string>
+    <string name="learning_first_letters_key">learningFirstLetters</string>
+    <string name="learning_recitation_key">learningRecitation</string>
+    <string name="learning_ideas_key">learningIdeasNetwork</string>
+    <string name="learning_dissertation_key">learningDissertation</string>
+    <string name="learning_dissertation_starter_key">learningDissertationStarter</string>
+    <!-- English -->
+    <string name="learning_english_note_type_key">learningEnglishNoteType</string>
+    <string name="learning_english_traps_key">learningEnglishTraps</string>
+    <string name="learning_english_starter_key">learningEnglishStarter</string>
+    <string name="learning_pronunciation_key">learningPronunciation</string>
+    <string name="learning_share_to_card_key">learningShareToCard</string>
+    <string name="learning_dictionary_key">learningDictionary</string>
+    <string name="learning_reader_key">learningReader</string>
+    <!-- Typed answers -->
+    <string name="learning_tolerant_typing_key">learningTolerantTyping</string>
+    <string name="learning_ignore_accents_key">learningIgnoreAccents</string>
+    <!-- Reviewing -->
+    <string name="learning_card_notifications_link_key">learningCardNotificationsLink</string>
+    <string name="learning_hands_free_key">learningHandsFree</string>
+    <string name="learning_widget_key">learningWidget</string>
+    <!-- Progress -->
+    <string name="learning_exam_key">learningExamMode</string>
+    <string name="learning_exam_date_key">learningExamDate</string>
+    <string name="learning_exam_deck_key">learningExamDeck</string>
+    <string name="learning_exam_adjust_key">learningExamAdjustNewCards</string>
+    <string name="learning_dashboard_key">learningDashboard</string>
+    <string name="learning_daily_goal_key">learningDailyGoal</string>
+
+    <string-array name="learning_daily_goal_values">
+        <item>0</item>
+        <item>20</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+    </string-array>
+    <string-array name="learning_daily_goal_labels">
+        <item>@string/learning_no_goal</item>
+        <item>20</item>
+        <item>50</item>
+        <item>100</item>
+        <item>200</item>
+    </string-array>
+    <string-array name="learning_tools_summary_entries">
+        <item>@string/learning_summary_quotes</item>
+        <item>@string/learning_summary_english</item>
+    </string-array>
+</resources>

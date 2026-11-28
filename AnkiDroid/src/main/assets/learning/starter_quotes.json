@@ -1,0 +1,307 @@
+{
+ "deck": "Français::Citations",
+ "noteType": "quote",
+ "tag": "ankidroid_starter::citations",
+ "notes": [
+  {
+   "fields": {
+    "Citation": "« Je pense, donc je suis. »",
+    "Auteur": "René Descartes",
+    "Œuvre": "Discours de la méthode",
+    "Date": "1637",
+    "Mouvement": "Rationalisme",
+    "Thèmes": "raison, vérité, identité",
+    "Idée": "Le doute méthodique mène à une première certitude : l’existence du sujet qui pense.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Le cœur a ses raisons que la raison ne connaît point. »",
+    "Auteur": "Blaise Pascal",
+    "Œuvre": "Pensées",
+    "Date": "1670",
+    "Mouvement": "Classicisme",
+    "Thèmes": "raison, amour, foi",
+    "Idée": "La raison ne suffit pas à tout connaître : le sentiment a sa propre logique.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« L’homme n’est qu’un roseau, le plus faible de la nature ; mais c’est un roseau pensant. »",
+    "Auteur": "Blaise Pascal",
+    "Œuvre": "Pensées",
+    "Date": "1670",
+    "Mouvement": "Classicisme",
+    "Thèmes": "condition humaine, raison",
+    "Idée": "La grandeur de l’homme tient à sa pensée, malgré sa fragilité.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Le silence éternel de ces espaces infinis m’effraie. »",
+    "Auteur": "Blaise Pascal",
+    "Œuvre": "Pensées",
+    "Date": "1670",
+    "Mouvement": "Classicisme",
+    "Thèmes": "condition humaine, existence",
+    "Idée": "Face à l’infini, l’homme prend conscience de sa petitesse et de sa solitude.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Que sais-je ? »",
+    "Auteur": "Michel de Montaigne",
+    "Œuvre": "Essais",
+    "Date": "1580",
+    "Mouvement": "Humanisme",
+    "Thèmes": "savoir, identité",
+    "Idée": "Le doute invite à l’humilité et à l’examen de soi.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Parce que c’était lui, parce que c’était moi. »",
+    "Auteur": "Michel de Montaigne",
+    "Œuvre": "Essais (« De l’amitié »)",
+    "Date": "1580",
+    "Mouvement": "Humanisme",
+    "Thèmes": "amitié, autrui",
+    "Idée": "La véritable amitié échappe à toute explication rationnelle.",
+    "Contexte": "Montaigne évoque son ami La Boétie."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Science sans conscience n’est que ruine de l’âme. »",
+    "Auteur": "François Rabelais",
+    "Œuvre": "Pantagruel",
+    "Date": "1532",
+    "Mouvement": "Humanisme",
+    "Thèmes": "savoir, morale",
+    "Idée": "Le savoir doit être guidé par la morale.",
+    "Contexte": "Lettre de Gargantua à son fils Pantagruel."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« La raison du plus fort est toujours la meilleure. »",
+    "Auteur": "Jean de La Fontaine",
+    "Œuvre": "Fables (« Le Loup et l’Agneau »)",
+    "Date": "1668",
+    "Mouvement": "Classicisme",
+    "Thèmes": "pouvoir, justice, société",
+    "Idée": "La force impose sa loi, au mépris de la justice.",
+    "Contexte": "Morale ironique : le fabuliste dénonce l’abus de pouvoir."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Rien ne sert de courir ; il faut partir à point. »",
+    "Auteur": "Jean de La Fontaine",
+    "Œuvre": "Fables (« Le Lièvre et la Tortue »)",
+    "Date": "1668",
+    "Mouvement": "Classicisme",
+    "Thèmes": "sagesse, temps",
+    "Idée": "La constance l’emporte sur la précipitation et la vanité.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« À vaincre sans péril, on triomphe sans gloire. »",
+    "Auteur": "Pierre Corneille",
+    "Œuvre": "Le Cid",
+    "Date": "1637",
+    "Mouvement": "Classicisme",
+    "Thèmes": "honneur, héroïsme",
+    "Idée": "La valeur d’une victoire se mesure au risque pris.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Va, je ne te hais point. »",
+    "Auteur": "Pierre Corneille",
+    "Œuvre": "Le Cid",
+    "Date": "1637",
+    "Mouvement": "Classicisme",
+    "Thèmes": "amour, honneur",
+    "Idée": "La litote dit l’amour que le devoir interdit d’avouer.",
+    "Contexte": "Chimène à Rodrigue, qui a tué son père."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Ce que l’on conçoit bien s’énonce clairement, / Et les mots pour le dire arrivent aisément. »",
+    "Auteur": "Nicolas Boileau",
+    "Œuvre": "L’Art poétique",
+    "Date": "1674",
+    "Mouvement": "Classicisme",
+    "Thèmes": "écriture, littérature",
+    "Idée": "La clarté du style découle de la clarté de la pensée.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Le style est l’homme même. »",
+    "Auteur": "Buffon",
+    "Œuvre": "Discours sur le style",
+    "Date": "1753",
+    "Mouvement": "Lumières",
+    "Thèmes": "écriture, identité",
+    "Idée": "L’écriture révèle la personnalité de son auteur.",
+    "Contexte": "Discours de réception à l’Académie française."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Il faut cultiver notre jardin. »",
+    "Auteur": "Voltaire",
+    "Œuvre": "Candide",
+    "Date": "1759",
+    "Mouvement": "Lumières",
+    "Thèmes": "bonheur, action, existence",
+    "Idée": "Face au mal, l’homme doit agir concrètement plutôt que spéculer.",
+    "Contexte": "Dernière phrase du conte philosophique."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« L’homme est né libre, et partout il est dans les fers. »",
+    "Auteur": "Jean-Jacques Rousseau",
+    "Œuvre": "Du contrat social",
+    "Date": "1762",
+    "Mouvement": "Lumières",
+    "Thèmes": "liberté, société",
+    "Idée": "La société corrompt la liberté naturelle de l’homme.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Tout est bien sortant des mains de l’Auteur des choses, tout dégénère entre les mains de l’homme. »",
+    "Auteur": "Jean-Jacques Rousseau",
+    "Œuvre": "Émile ou De l’éducation",
+    "Date": "1762",
+    "Mouvement": "Lumières",
+    "Thèmes": "nature, société, éducation",
+    "Idée": "La nature est bonne ; c’est la société qui corrompt l’homme.",
+    "Contexte": "Première phrase du traité d’éducation."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Ô temps ! suspends ton vol »",
+    "Auteur": "Alphonse de Lamartine",
+    "Œuvre": "Méditations poétiques (« Le Lac »)",
+    "Date": "1820",
+    "Mouvement": "Romantisme",
+    "Thèmes": "temps, amour, poésie",
+    "Idée": "Le poète voudrait arrêter le temps pour retenir le bonheur.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Ceux qui vivent, ce sont ceux qui luttent. »",
+    "Auteur": "Victor Hugo",
+    "Œuvre": "Les Châtiments",
+    "Date": "1853",
+    "Mouvement": "Romantisme",
+    "Thèmes": "engagement, action, existence",
+    "Idée": "Vivre pleinement, c’est s’engager et combattre pour ses idées.",
+    "Contexte": "Écrit en exil, contre Napoléon III."
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« La Nature est un temple où de vivants piliers / Laissent parfois sortir de confuses paroles »",
+    "Auteur": "Charles Baudelaire",
+    "Œuvre": "Les Fleurs du mal (« Correspondances »)",
+    "Date": "1857",
+    "Mouvement": "Symbolisme",
+    "Thèmes": "nature, poésie",
+    "Idée": "Le monde sensible est un ensemble de signes que le poète déchiffre.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Je est un autre. »",
+    "Auteur": "Arthur Rimbaud",
+    "Œuvre": "Lettre à Paul Demeny (dite « du voyant »)",
+    "Date": "1871",
+    "Mouvement": "Symbolisme",
+    "Thèmes": "identité, poésie",
+    "Idée": "Le poète se découvre étranger à lui-même : l’inspiration le dépasse.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Mignonne, allons voir si la rose / Qui ce matin avait déclose / Sa robe de pourpre au soleil »",
+    "Auteur": "Pierre de Ronsard",
+    "Œuvre": "Odes (« À Cassandre »)",
+    "Date": "1550",
+    "Mouvement": "Renaissance (la Pléiade)",
+    "Thèmes": "temps, amour, poésie",
+    "Idée": "Carpe diem : la beauté est éphémère, il faut profiter du présent.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« Il faut imaginer Sisyphe heureux. »",
+    "Auteur": "Albert Camus",
+    "Œuvre": "Le Mythe de Sisyphe",
+    "Date": "1942",
+    "Mouvement": "Philosophie de l’absurde",
+    "Thèmes": "absurde, bonheur, existence",
+    "Idée": "La révolte lucide donne un sens à une existence absurde.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« L’enfer, c’est les autres. »",
+    "Auteur": "Jean-Paul Sartre",
+    "Œuvre": "Huis clos",
+    "Date": "1944",
+    "Mouvement": "Existentialisme",
+    "Thèmes": "autrui, liberté",
+    "Idée": "Le regard d’autrui nous enferme dans son jugement.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« L’homme est condamné à être libre. »",
+    "Auteur": "Jean-Paul Sartre",
+    "Œuvre": "L’existentialisme est un humanisme",
+    "Date": "1946",
+    "Mouvement": "Existentialisme",
+    "Thèmes": "liberté, existence",
+    "Idée": "L’homme n’a pas de nature fixée : il est responsable de ce qu’il fait de lui.",
+    "Contexte": ""
+   }
+  },
+  {
+   "fields": {
+    "Citation": "« On ne naît pas femme : on le devient. »",
+    "Auteur": "Simone de Beauvoir",
+    "Œuvre": "Le Deuxième Sexe",
+    "Date": "1949",
+    "Mouvement": "Existentialisme",
+    "Thèmes": "identité, liberté, société",
+    "Idée": "La condition féminine est une construction sociale, non une nature.",
+    "Contexte": ""
+   }
+  }
+ ]
+}

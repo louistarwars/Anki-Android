@@ -7,6 +7,8 @@ import android.content.res.Resources
 import androidx.annotation.VisibleForTesting
 import com.ichi2.anki.CollectionManager
 import com.ichi2.anki.CommonString
+import com.ichi2.anki.learning.compare.TolerantComparison
+import com.ichi2.anki.learning.compare.TolerantComparisonHtml
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.servicelayer.LanguageHint
@@ -25,7 +27,15 @@ import java.util.regex.Pattern
 class TypeAnswer(
     val useInputTag: Boolean,
     val autoFocus: Boolean,
+    /** If set, typed answers are compared word by word, forgiving typos: see [TolerantComparison] */
+    val tolerantComparison: TolerantComparison.Options? = null,
 ) {
+    /** Other accepted answers: the 'Variantes' field of the note, if any */
+    var acceptedVariants: List<String> = emptyList()
+        private set
+
+    private var tolerantLabels = TolerantComparisonHtml.Labels.DEFAULT
+
     /** The correct answer in the compare to field if answer should be given by learner. `null` if no answer is expected. */
     var correct: String? = null
         private set
@@ -84,6 +94,16 @@ class TypeAnswer(
         combining = true
         noSuggest = false
         correct = null
+        acceptedVariants = emptyList()
+        if (tolerantComparison != null) {
+            tolerantLabels = TolerantComparisonHtml.Labels.from(res)
+            val note = card.note(col)
+            acceptedVariants =
+                VARIANTS_FIELD_NAMES
+                    .firstOrNull { it in note.keys() }
+                    ?.let { TolerantComparison.splitVariants(note.getItem(it)) }
+                    .orEmpty()
+        }
         val q = card.question(col)
         val m = PATTERN.matcher(q)
         if (!m.find()) {
@@ -208,7 +228,13 @@ class TypeAnswer(
             @Language("HTML") html: String,
         ) = sb.append(html)
 
-        val comparisonText = CollectionManager.compareAnswer(correctAnswer, userAnswer, combining)
+        val comparisonText =
+            if (tolerantComparison != null && userAnswer.isNotBlank()) {
+                val result = TolerantComparison.compareBest(listOf(correctAnswer) + acceptedVariants, userAnswer, tolerantComparison)
+                TolerantComparisonHtml.render(result, tolerantLabels)
+            } else {
+                CollectionManager.compareAnswer(correctAnswer, userAnswer, combining)
+            }
         append(Matcher.quoteReplacement(comparisonText))
         return m.replaceAll(sb.toString())
     }
@@ -217,10 +243,19 @@ class TypeAnswer(
         /** Regular expression in card data for a 'type answer' after processing has occurred */
         val PATTERN: Pattern = Pattern.compile("\\[\\[type:(.+?)]]")
 
+        /** Fields listing other accepted answers, separated by `;` or `|` */
+        private val VARIANTS_FIELD_NAMES = listOf("Variantes", "Variants")
+
         fun createInstance(preferences: SharedPreferences): TypeAnswer =
             TypeAnswer(
                 useInputTag = preferences.getBoolean("useInputTag", false),
                 autoFocus = preferences.getBoolean("autoFocusTypeInAnswer", true),
+                tolerantComparison =
+                    if (preferences.getBoolean("learningTolerantTyping", false)) {
+                        TolerantComparison.Options(ignoreAccents = preferences.getBoolean("learningIgnoreAccents", true))
+                    } else {
+                        null
+                    },
             )
 
         /**

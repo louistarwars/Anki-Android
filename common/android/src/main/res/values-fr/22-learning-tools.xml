@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="learning_tools_title">Français &amp; anglais</string>
+    <string name="learning_summary_quotes">Citations et idées</string>
+    <string name="learning_summary_english">Vocabulaire anglais</string>
+    <string name="learning_open_hub_title">Ouvrir les outils</string>
+    <string name="learning_open_hub_summary">Carte des idées, entraînement dissertation, lecteur, révision mains libres, progrès</string>
+
+    <string name="learning_category_quotes">Citations et idées (français)</string>
+    <string name="learning_quote_note_type_title">Type de note Citation</string>
+    <string name="learning_quote_note_type_summary">Ajoute le type de note « Citation » : citation, auteur, œuvre, date, mouvement, thèmes, idée. Cartes : citation → auteur, réciter, idée → citation, situer dans le temps</string>
+    <string name="learning_quote_starter_title">Ajouter des citations célèbres</string>
+    <string name="learning_quote_starter_summary">25 citations de la littérature et de la philosophie françaises, dans le paquet « Français::Citations »</string>
+    <string name="learning_progressive_title">Effacement progressif</string>
+    <string name="learning_progressive_summary">Pour réciter une citation, de plus en plus de mots sont cachés à mesure que la carte devient facile, jusqu’à la réciter en entier</string>
+    <string name="learning_first_letters_title">Premières lettres</string>
+    <string name="learning_first_letters_summary">Pour réciter une citation, les mots cachés montrent leur première lettre comme indice</string>
+    <string name="learning_recitation_title">Réciter à voix haute</string>
+    <string name="learning_recitation_summary">Un bouton micro compare ce que vous dites à la citation et surligne les mots oubliés</string>
+    <string name="learning_ideas_title">Carte des idées</string>
+    <string name="learning_ideas_summary">Relie idées, citations et œuvres. Crée des cartes « Idée » : donner des citations qui illustrent une idée</string>
+    <string name="learning_dissertation_title">Entraînement dissertation</string>
+    <string name="learning_dissertation_summary">Tirez un sujet, écrivez votre plan, puis comparez aux idées et citations attendues</string>
+    <string name="learning_dissertation_starter_title">Ajouter des sujets de dissertation</string>
+    <string name="learning_dissertation_starter_summary">Quelques sujets classiques, dans le paquet « Français::Dissertation »</string>
+
+    <string name="learning_category_english">Anglais</string>
+    <string name="learning_english_note_type_title">Type de note Vocabulaire anglais</string>
+    <string name="learning_english_note_type_summary">Ajoute le type de note « Vocabulaire anglais » : reconnaître le mot, puis l’écrire à partir du français. Les variantes acceptées et les orthographes UK/US sont prises en compte</string>
+    <string name="learning_english_traps_title">Pièges des francophones</string>
+    <string name="learning_english_traps_summary">Ajoute les types de notes « Faux ami » et « Verbe à particule »</string>
+    <string name="learning_english_starter_title">Ajouter des paquets d’anglais</string>
+    <string name="learning_english_starter_summary">Faux amis, verbes à particule et grammaire (prépositions, temps), dans le paquet « Anglais »</string>
+    <string name="learning_pronunciation_title">Prononciation</string>
+    <string name="learning_pronunciation_summary">Sur les cartes d’anglais : écoutez le mot, puis prononcez-le et obtenez un score</string>
+    <string name="learning_share_to_card_title">Créer des cartes depuis une autre appli</string>
+    <string name="learning_share_to_card_summary">Partagez une phrase depuis n’importe quelle appli avec « Carte d’anglais », choisissez le mot, la carte est créée avec son contexte</string>
+    <string name="learning_dictionary_title">Dictionnaire en ligne</string>
+    <string name="learning_dictionary_summary">Remplit la définition, la phonétique, un exemple et l’audio des mots anglais. Le mot est envoyé à dictionaryapi.dev</string>
+    <string name="learning_reader_title">Lecteur anglais</string>
+    <string name="learning_reader_summary">Collez un texte, touchez un mot inconnu pour voir sa définition et l’ajouter à vos cartes</string>
+
+    <string name="learning_category_typing">Réponses tapées</string>
+    <string name="learning_tolerant_typing_title">Correction tolérante mot à mot</string>
+    <string name="learning_tolerant_typing_summary">Ignore les majuscules et la ponctuation, accepte les petites fautes de frappe, montre les mots oubliés, un score et une note suggérée</string>
+    <string name="learning_ignore_accents_title">Ignorer les accents</string>
+
+    <string name="learning_category_review">Révision</string>
+    <string name="learning_card_notifications_link_summary">Répondre depuis la notification, un paquet par moment de la journée, cartes courtes uniquement, citation du jour</string>
+    <string name="learning_hands_free_title">Révision mains libres</string>
+    <string name="learning_hands_free_summary">Les cartes sont lues à voix haute et vous les notez à la voix : en voiture ou en marchant</string>
+    <string name="learning_widget_title">Widget sur l’écran d’accueil</string>
+    <string name="learning_widget_summary">Une citation ou un mot du jour sur votre écran d’accueil. Ajoutez-le depuis les widgets de votre lanceur</string>
+
+    <string name="learning_category_progress">Suivi</string>
+    <string name="learning_exam_title">Mode examen</string>
+    <string name="learning_exam_summary">Planifie vos nouvelles cartes pour qu’un paquet soit appris avant la date de l’examen</string>
+    <string name="learning_exam_date_title">Date de l’examen</string>
+    <string name="learning_exam_deck_title">Paquet de l’examen</string>
+    <string name="learning_exam_adjust_title">Ajuster les nouvelles cartes par jour</string>
+    <string name="learning_exam_adjust_summary">Modifie l’option « Nouvelles cartes/jour » du préréglage du paquet selon le plan. Le préréglage peut être partagé avec d’autres paquets</string>
+    <string name="learning_dashboard_title">Tableau de bord des progrès</string>
+    <string name="learning_dashboard_summary">Maîtrise par auteur, œuvre et thème, niveau d’anglais estimé, série de jours et objectif quotidien</string>
+    <string name="learning_daily_goal_title">Objectif quotidien</string>
+    <string name="learning_no_goal">Aucun objectif</string>
+    <string name="learning_daily_goal_summary">%s révisions par jour</string>
+
+    <string name="learning_note_type_added">Type de note ajouté : %s</string>
+    <string name="learning_starter_added">%1$d notes ajoutées à « %2$s »</string>
+    <string name="learning_starter_already_added">Ces notes ont déjà été ajoutées</string>
+    <string name="learning_requires_quote_note_type">Activez d’abord le type de note Citation</string>
+    <string name="learning_typed_extra_words">Mots en trop : %s</string>
+    <string name="learning_typed_score">Score %1$d %% · note suggérée : %2$s</string>
+    <string name="learning_hub_empty">Activez des outils dans les paramètres pour les voir ici</string>
+    <string name="learning_hub_settings">Paramètres des outils</string>
+    <string name="learning_quote_of_the_day">Citation du jour</string>
+    <string name="learning_word_of_the_day">Mot du jour</string>
+    <string name="learning_widget_disabled">Activez « Widget sur l’écran d’accueil » dans Paramètres › Français &amp; anglais</string>
+    <string name="learning_widget_empty">Ajoutez des citations ou des mots anglais pour les voir ici</string>
+    <string name="learning_microphone_required">La reconnaissance vocale a besoin d’accéder au micro</string>
+</resources>

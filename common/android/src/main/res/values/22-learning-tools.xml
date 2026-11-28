@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- 'French & English' learning tools: quotes and ideas for French literature, and English -->
+    <string name="learning_tools_title" maxLength="28" comment="Settings screen and menu item of the tools to learn quotes, ideas and English">French &amp; English</string>
+    <string name="learning_summary_quotes" comment="Summary entry of the 'French &amp; English' settings header">Quotes and ideas</string>
+    <string name="learning_summary_english" comment="Summary entry of the 'French &amp; English' settings header">English vocabulary</string>
+    <string name="learning_open_hub_title" maxLength="41">Open the learning tools</string>
+    <string name="learning_open_hub_summary">Ideas map, essay training, reader, hands-free review, progress</string>
+
+    <string name="learning_category_quotes" maxLength="41">Quotes and ideas (French)</string>
+    <string name="learning_quote_note_type_title" maxLength="41">Quote note type</string>
+    <string name="learning_quote_note_type_summary">Adds the ‘Quote’ note type: quote, author, work, date, movement, themes, idea. Cards: quote → author, recite, idea → quote, place in time</string>
+    <string name="learning_quote_starter_title" maxLength="41">Add famous quotes to start with</string>
+    <string name="learning_quote_starter_summary">25 quotes from French literature and philosophy, in the ‘French::Quotes’ deck</string>
+    <string name="learning_progressive_title" maxLength="41">Progressive masking</string>
+    <string name="learning_progressive_summary">When reciting a quote, more words are hidden as the card gets easier, until you recite it entirely</string>
+    <string name="learning_first_letters_title" maxLength="41">First letters</string>
+    <string name="learning_first_letters_summary">When reciting a quote, hidden words show their first letter as a hint</string>
+    <string name="learning_recitation_title" maxLength="41">Recite out loud</string>
+    <string name="learning_recitation_summary">A microphone button compares what you say to the quote and highlights forgotten words</string>
+    <string name="learning_ideas_title" maxLength="41">Ideas map</string>
+    <string name="learning_ideas_summary">Links ideas, quotes and works. Creates ‘Idea’ cards: give quotes which illustrate an idea</string>
+    <string name="learning_dissertation_title" maxLength="41">Essay training</string>
+    <string name="learning_dissertation_summary">Draw a subject, write your plan, then compare with the expected ideas and quotes</string>
+    <string name="learning_dissertation_starter_title" maxLength="41">Add essay subjects to start with</string>
+    <string name="learning_dissertation_starter_summary">A few classic subjects, in the ‘French::Essay’ deck</string>
+
+    <string name="learning_category_english" maxLength="41">English</string>
+    <string name="learning_english_note_type_title" maxLength="41">English vocabulary note type</string>
+    <string name="learning_english_note_type_summary">Adds the ‘English vocabulary’ note type: recognise the word, then write it from French. Accepted variants and UK/US spellings are taken into account</string>
+    <string name="learning_english_traps_title" maxLength="41">Traps for French speakers</string>
+    <string name="learning_english_traps_summary">Adds the ‘False friend’ and ‘Phrasal verb’ note types</string>
+    <string name="learning_english_starter_title" maxLength="41">Add English decks to start with</string>
+    <string name="learning_english_starter_summary">False friends, phrasal verbs and grammar (prepositions, tenses), in the ‘English’ deck</string>
+    <string name="learning_pronunciation_title" maxLength="41">Pronunciation</string>
+    <string name="learning_pronunciation_summary">On English cards: listen to the word, then say it and get a score</string>
+    <string name="learning_share_to_card_title" maxLength="41">Create cards from other apps</string>
+    <string name="learning_share_to_card_summary">Share a sentence from any app with ‘English card’, choose the word, and the card is created with its context</string>
+    <string name="learning_dictionary_title" maxLength="41">Online dictionary</string>
+    <string name="learning_dictionary_summary">Fills in the definition, the phonetics, an example and the audio of English words. The word is sent to dictionaryapi.dev</string>
+    <string name="learning_reader_title" maxLength="41">English reader</string>
+    <string name="learning_reader_summary">Paste a text, tap an unknown word to see its definition and add it to your cards</string>
+
+    <string name="learning_category_typing" maxLength="41">Typed answers</string>
+    <string name="learning_tolerant_typing_title" maxLength="41">Forgiving word by word correction</string>
+    <string name="learning_tolerant_typing_summary">Ignores case and punctuation, accepts small typos, shows forgotten words, a score and a suggested grade</string>
+    <string name="learning_ignore_accents_title" maxLength="41">Ignore accents</string>
+
+    <string name="learning_category_review" maxLength="41">Reviewing</string>
+    <string name="learning_card_notifications_link_summary">Reply from the notification, a deck per time of day, short cards only, quote of the day</string>
+    <string name="learning_hands_free_title" maxLength="41">Hands-free review</string>
+    <string name="learning_hands_free_summary">Cards are read aloud, and you grade them with your voice: for the car or a walk</string>
+    <string name="learning_widget_title" maxLength="41">Home screen widget</string>
+    <string name="learning_widget_summary">A quote or a word of the day on your home screen. Add it from your launcher’s widgets</string>
+
+    <string name="learning_category_progress" maxLength="41">Progress</string>
+    <string name="learning_exam_title" maxLength="41">Exam mode</string>
+    <string name="learning_exam_summary">Plans your new cards so a deck is learned before the exam date</string>
+    <string name="learning_exam_date_title" maxLength="41">Exam date</string>
+    <string name="learning_exam_deck_title" maxLength="41">Exam deck</string>
+    <string name="learning_exam_adjust_title" maxLength="41">Adjust new cards per day</string>
+    <string name="learning_exam_adjust_summary">Changes the ‘New cards/day’ option of the deck preset to the number the plan requires. The preset may be shared with other decks</string>
+    <string name="learning_dashboard_title" maxLength="41">Progress dashboard</string>
+    <string name="learning_dashboard_summary">Mastery per author, work and theme, estimated English level, streak and daily goal</string>
+    <string name="learning_daily_goal_title" maxLength="41">Daily goal</string>
+    <string name="learning_no_goal">No goal</string>
+    <string name="learning_daily_goal_summary">%s reviews per day</string>
+
+    <string name="learning_note_type_added">Note type added: %s</string>
+    <string name="learning_starter_added">%1$d notes added to ‘%2$s’</string>
+    <string name="learning_starter_already_added">These notes were already added</string>
+    <string name="learning_requires_quote_note_type">Enable the Quote note type first</string>
+    <string name="learning_typed_extra_words" comment="After a typed answer. %s is the list of typed words which aren't in the answer">Extra words: %s</string>
+    <string name="learning_typed_score" comment="After a typed answer. %1$d is a percentage, %2$s a button name (Again, Hard, Good)">Score %1$d%% · suggested grade: %2$s</string>
+    <string name="learning_hub_empty">Enable learning tools in the settings to see them here</string>
+    <string name="learning_hub_settings">Settings of the learning tools</string>
+    <string name="learning_quote_of_the_day" maxLength="41">Quote of the day</string>
+    <string name="learning_word_of_the_day" maxLength="41">Word of the day</string>
+    <string name="learning_widget_disabled">Enable ‘Home screen widget’ in Settings › French &amp; English</string>
+    <string name="learning_widget_empty">Add quotes or English words to see them here</string>
+    <string name="learning_microphone_required">Speech recognition needs access to the microphone</string>
+</resources>

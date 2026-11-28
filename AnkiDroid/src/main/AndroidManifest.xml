@@ -493,6 +493,17 @@
             android:exported="false"
             />
         <receiver
+            android:name=".learning.widget.DailyItemWidgetProvider"
+            android:exported="true"
+            android:label="@string/learning_widget_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_provider_daily_item" />
+        </receiver>
+        <receiver
             android:name=".cardnotifications.CardNotificationActionReceiver"
             android:enabled="true"
             android:exported="false"

@@ -1,0 +1,247 @@
+{
+ "deck": "Anglais::Verbes à particule",
+ "noteType": "phrasal_verb",
+ "tag": "ankidroid_starter::verbes_a_particule",
+ "notes": [
+  {
+   "fields": {
+    "Verbe": "give up",
+    "Sens": "abandonner, renoncer à",
+    "Exemple": "Don’t give up now!",
+    "Traduction": "N’abandonne pas maintenant !"
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "look after",
+    "Sens": "s’occuper de",
+    "Exemple": "She looks after her little brother.",
+    "Traduction": "Elle s’occupe de son petit frère."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "look for",
+    "Sens": "chercher",
+    "Exemple": "I’m looking for my keys.",
+    "Traduction": "Je cherche mes clés."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "look forward to",
+    "Sens": "avoir hâte de",
+    "Exemple": "I’m looking forward to the holidays.",
+    "Traduction": "J’ai hâte d’être en vacances."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "get over",
+    "Sens": "se remettre de",
+    "Exemple": "It took him weeks to get over the flu.",
+    "Traduction": "Il lui a fallu des semaines pour se remettre de la grippe."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "put off",
+    "Sens": "reporter, remettre à plus tard",
+    "Exemple": "Don’t put off your homework.",
+    "Traduction": "Ne remets pas tes devoirs à plus tard."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "turn down",
+    "Sens": "refuser ; baisser (le son)",
+    "Exemple": "She turned down the job offer.",
+    "Traduction": "Elle a refusé l’offre d’emploi."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "run out of",
+    "Sens": "être à court de",
+    "Exemple": "We’ve run out of milk.",
+    "Traduction": "Nous n’avons plus de lait."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "carry on",
+    "Sens": "continuer",
+    "Exemple": "Carry on, you’re doing well.",
+    "Traduction": "Continue, tu t’en sors bien."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "find out",
+    "Sens": "découvrir, apprendre",
+    "Exemple": "I found out the truth yesterday.",
+    "Traduction": "J’ai découvert la vérité hier."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "bring up",
+    "Sens": "élever (un enfant) ; aborder (un sujet)",
+    "Exemple": "She was brought up in Lyon.",
+    "Traduction": "Elle a été élevée à Lyon."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "set up",
+    "Sens": "mettre en place, créer",
+    "Exemple": "They set up a new company.",
+    "Traduction": "Ils ont créé une nouvelle entreprise."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "take off",
+    "Sens": "décoller ; enlever (un vêtement)",
+    "Exemple": "The plane took off on time.",
+    "Traduction": "L’avion a décollé à l’heure."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "break down",
+    "Sens": "tomber en panne ; s’effondrer",
+    "Exemple": "Our car broke down on the motorway.",
+    "Traduction": "Notre voiture est tombée en panne sur l’autoroute."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "come across",
+    "Sens": "tomber sur, trouver par hasard",
+    "Exemple": "I came across an old photo.",
+    "Traduction": "Je suis tombé sur une vieille photo."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "get along with",
+    "Sens": "bien s’entendre avec",
+    "Exemple": "I get along with my colleagues.",
+    "Traduction": "Je m’entends bien avec mes collègues."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "make up",
+    "Sens": "inventer ; se réconcilier",
+    "Exemple": "He made up an excuse.",
+    "Traduction": "Il a inventé une excuse."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "point out",
+    "Sens": "faire remarquer, souligner",
+    "Exemple": "She pointed out a mistake.",
+    "Traduction": "Elle a fait remarquer une erreur."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "put up with",
+    "Sens": "supporter, tolérer",
+    "Exemple": "I can’t put up with this noise.",
+    "Traduction": "Je ne supporte pas ce bruit."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "turn out",
+    "Sens": "s’avérer",
+    "Exemple": "The film turned out to be great.",
+    "Traduction": "Le film s’est avéré génial."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "call off",
+    "Sens": "annuler",
+    "Exemple": "The match was called off because of the rain.",
+    "Traduction": "Le match a été annulé à cause de la pluie."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "figure out",
+    "Sens": "comprendre, trouver la solution",
+    "Exemple": "I can’t figure out this problem.",
+    "Traduction": "Je n’arrive pas à résoudre ce problème."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "go on",
+    "Sens": "continuer ; se passer",
+    "Exemple": "What’s going on?",
+    "Traduction": "Qu’est-ce qui se passe ?"
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "hold on",
+    "Sens": "patienter, attendre",
+    "Exemple": "Hold on, I’ll be right back.",
+    "Traduction": "Attends, je reviens tout de suite."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "work out",
+    "Sens": "s’entraîner ; trouver une solution",
+    "Exemple": "I work out three times a week.",
+    "Traduction": "Je m’entraîne trois fois par semaine."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "pick up",
+    "Sens": "ramasser ; aller chercher",
+    "Exemple": "I’ll pick you up at the station.",
+    "Traduction": "Je viendrai te chercher à la gare."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "look up",
+    "Sens": "chercher (dans un dictionnaire)",
+    "Exemple": "Look up this word in the dictionary.",
+    "Traduction": "Cherche ce mot dans le dictionnaire."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "give in",
+    "Sens": "céder",
+    "Exemple": "He finally gave in to their demands.",
+    "Traduction": "Il a fini par céder à leurs exigences."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "show up",
+    "Sens": "arriver, se présenter",
+    "Exemple": "She showed up late.",
+    "Traduction": "Elle est arrivée en retard."
+   }
+  },
+  {
+   "fields": {
+    "Verbe": "catch up",
+    "Sens": "rattraper (son retard)",
+    "Exemple": "I need to catch up on my work.",
+    "Traduction": "Je dois rattraper mon retard dans mon travail."
+   }
+  }
+ ]
+}

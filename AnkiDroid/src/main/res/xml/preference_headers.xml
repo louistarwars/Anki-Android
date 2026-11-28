@@ -77,6 +77,15 @@
         app:summaryEntries="@array/card_notifications_summary_entries">
     </com.ichi2.preferences.HeaderPreference>
 
+    <!-- French & English learning tools -->
+    <com.ichi2.preferences.HeaderPreference
+        android:fragment="com.ichi2.anki.preferences.LearningToolsSettingsFragment"
+        android:key="@string/pref_learning_tools_screen_key"
+        android:title="@string/learning_tools_title"
+        android:icon="@drawable/ic_cards_star"
+        app:summaryEntries="@array/learning_tools_summary_entries">
+    </com.ichi2.preferences.HeaderPreference>
+
     <!-- Appearance Preferences  -->
     <com.ichi2.preferences.HeaderPreference
         android:fragment="com.ichi2.anki.preferences.AppearanceSettingsFragment"

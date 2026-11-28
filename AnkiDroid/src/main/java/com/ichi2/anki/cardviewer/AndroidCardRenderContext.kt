@@ -6,6 +6,8 @@ import android.content.Context
 import androidx.annotation.CheckResult
 import com.ichi2.anki.common.preferences.sharedPrefs
 import com.ichi2.anki.common.utils.ext.hideAudioPlayButtons
+import com.ichi2.anki.learning.LearningCardClasses
+import com.ichi2.anki.learning.LearningSettings
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.CardOrdinal
 import com.ichi2.anki.libanki.Collection
@@ -25,6 +27,8 @@ class AndroidCardRenderContext(
     private val cardAppearance: CardAppearance,
     private val cardTemplate: CardTemplate,
     private val showAudioPlayButtons: Boolean,
+    /** Options of the learning tools, exposed to the card templates as CSS classes */
+    private val learningSettings: LearningSettings? = null,
 ) {
     /**
      * Renders Android-specific functionality to produce a [RenderedCard]
@@ -49,12 +53,14 @@ class AndroidCardRenderContext(
         content = CardAppearance.fixBoldStyle(content)
 
         // based on the content, load appropriate scripts such as MathJax, then render
-        return render(content, card.ord)
+        val learningClasses = learningSettings?.let { LearningCardClasses.forCard(it, card) }.orEmpty()
+        return render(content, card.ord, learningClasses)
     }
 
     private fun render(
         content: String,
         ord: CardOrdinal,
+        extraCardClasses: String,
     ): RenderedCard {
         val requiresMathjax = MathJax.textContainsMathjax(content)
 
@@ -66,7 +72,10 @@ class AndroidCardRenderContext(
                     """        <script src="file:///android_asset/backend/js/mathjax.js"></script>
         <script src="file:///android_asset/backend/js/vendor/mathjax/tex-chtml-full.js"></script>"""
             }
-        val cardClass = cardAppearance.getCardClass(ord + 1) + if (requiresMathjax) " mathjax-needs-to-render" else ""
+        val cardClass =
+            cardAppearance.getCardClass(ord + 1) +
+                (if (requiresMathjax) " mathjax-needs-to-render" else "") +
+                (if (extraCardClasses.isNotEmpty()) " $extraCardClasses" else "")
 
         Timber.v("content card = \n %s", content)
         Timber.v("::style:: / %s", style)
@@ -126,6 +135,7 @@ class AndroidCardRenderContext(
                 cardAppearance,
                 cardHtmlTemplate,
                 showAudioPlayButtons,
+                LearningSettings.from(context),
             )
         }
     }

@@ -1,0 +1,127 @@
+{
+ "deck": "Anglais::Grammaire",
+ "noteType": "english_grammar",
+ "tag": "ankidroid_starter::grammaire",
+ "notes": [
+  {
+   "fields": {
+    "Texte": "I have lived here {{c1::for}} ten years.",
+    "Explication": "<b>for</b> + durée ; <b>since</b> + point de départ."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "I have lived here {{c1::since}} 2015.",
+    "Explication": "<b>since</b> + point de départ ; <b>for</b> + durée."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "She is interested {{c1::in}} art.",
+    "Explication": "<b>interested in</b>"
+   }
+  },
+  {
+   "fields": {
+    "Texte": "He is good {{c1::at}} maths.",
+    "Explication": "<b>good at</b>"
+   }
+  },
+  {
+   "fields": {
+    "Texte": "It depends {{c1::on}} the weather.",
+    "Explication": "<b>depend on</b> (jamais « depend of »)"
+   }
+  },
+  {
+   "fields": {
+    "Texte": "They arrived {{c1::at}} the station.",
+    "Explication": "<b>arrive at</b> un lieu précis ; <b>arrive in</b> une ville ou un pays."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "We arrived {{c1::in}} London at noon.",
+    "Explication": "<b>arrive in</b> une ville ou un pays ; <b>arrive at</b> un lieu précis."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "She is married {{c1::to}} a doctor.",
+    "Explication": "<b>married to</b> (jamais « married with »)"
+   }
+  },
+  {
+   "fields": {
+    "Texte": "I’m afraid {{c1::of}} spiders.",
+    "Explication": "<b>afraid of</b>"
+   }
+  },
+  {
+   "fields": {
+    "Texte": "He is responsible {{c1::for}} the project.",
+    "Explication": "<b>responsible for</b>"
+   }
+  },
+  {
+   "fields": {
+    "Texte": "I {{c1::have never been}} to Japan.",
+    "Explication": "Present perfect : une expérience, sans date précise."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "I {{c1::went}} to Japan last year.",
+    "Explication": "Prétérit : action datée et terminée (<i>last year</i>)."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "She {{c1::has just finished}} her homework.",
+    "Explication": "Present perfect + <b>just</b> : action qui vient de se produire."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "When I was a child, I {{c1::used to}} play in the garden.",
+    "Explication": "<b>used to</b> : habitude passée, révolue."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "If I {{c1::were}} you, I would accept.",
+    "Explication": "Hypothèse : <b>if</b> + prétérit (<b>were</b> à toutes les personnes), puis <b>would</b>."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "If it rains tomorrow, we {{c1::will stay}} at home.",
+    "Explication": "Condition réaliste : <b>if</b> + présent, puis <b>will</b> + base verbale."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "I’m looking forward to {{c1::seeing}} you.",
+    "Explication": "<b>look forward to</b> + V-ing (to est ici une préposition)."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "He suggested {{c1::going}} to the cinema.",
+    "Explication": "<b>suggest</b> + V-ing."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "I have {{c1::been working}} here since nine o’clock.",
+    "Explication": "Present perfect continu : action commencée dans le passé, toujours en cours."
+   }
+  },
+  {
+   "fields": {
+    "Texte": "There isn’t {{c1::much}} milk left, and there aren’t {{c2::many}} eggs.",
+    "Explication": "<b>much</b> + indénombrable ; <b>many</b> + dénombrable."
+   }
+  }
+ ]
+}

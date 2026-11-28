@@ -1567,6 +1567,11 @@ open class DeckPicker :
                 )
                 return true
             }
+            R.id.action_learning_tools -> {
+                Timber.i("DeckPicker:: Learning tools button pressed")
+                startActivity(SingleFragmentActivity.getIntent(this, com.ichi2.anki.learning.hub.LearningHubFragment::class))
+                return true
+            }
             R.id.action_model_browser_open -> {
                 Timber.i("DeckPicker:: Model browser button pressed")
                 viewModel.openManageNoteTypes()

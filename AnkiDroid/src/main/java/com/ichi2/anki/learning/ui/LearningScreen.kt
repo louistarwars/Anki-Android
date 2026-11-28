@@ -1,0 +1,74 @@
+// SPDX-License-Identifier: GPL-3.0-or-later
+
+package com.ichi2.anki.learning.ui
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.fragment.app.Fragment
+import com.ichi2.anki.R
+import com.ichi2.compose.theme.AnkiDroidTheme
+import androidx.appcompat.R as AppCompatR
+
+/**
+ * A screen of the learning tools: an app bar with [title] and a back arrow, above [content].
+ * [content] receives the padding of the app bar.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LearningScaffold(
+    title: String,
+    onNavigateUp: () -> Unit,
+    actions: @Composable RowScope.() -> Unit = {},
+    content: @Composable (PaddingValues) -> Unit,
+) {
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(title) },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateUp) {
+                        Icon(
+                            painter = painterResource(R.drawable.ic_baseline_arrow_back_24),
+                            contentDescription = stringResource(AppCompatR.string.abc_action_bar_up_description),
+                        )
+                    }
+                },
+                actions = actions,
+            )
+        },
+        content = content,
+    )
+}
+
+/** A fragment showing a Compose screen of the learning tools, in [AnkiDroidTheme] */
+abstract class LearningComposeFragment : Fragment() {
+    @Composable
+    abstract fun Content()
+
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?,
+    ): View =
+        ComposeView(requireContext()).apply {
+            setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed)
+            setContent { AnkiDroidTheme { Content() } }
+        }
+
+    protected fun navigateUp() = requireActivity().onBackPressedDispatcher.onBackPressed()
+}

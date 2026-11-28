@@ -1,0 +1,52 @@
+{
+ "deck": "Français::Dissertation",
+ "noteType": "essay",
+ "tag": "ankidroid_starter::dissertation",
+ "notes": [
+  {
+   "fields": {
+    "Sujet": "La littérature doit-elle seulement plaire ?",
+    "Thème": "littérature, écriture",
+    "Problématique": "La littérature peut-elle à la fois divertir et instruire, ou doit-elle choisir ?",
+    "Plan": "I. Plaire : le plaisir du lecteur est essentiel (émotion, beauté du style).<br>II. Mais la littérature instruit et dénonce (fables, contes philosophiques).<br>III. Plaire pour instruire : le plaisir est le moyen de la leçon.",
+    "Citations utiles": "Boileau, <i>L’Art poétique</i> ; La Fontaine, « Le Loup et l’Agneau » ; Voltaire, <i>Candide</i>"
+   }
+  },
+  {
+   "fields": {
+    "Sujet": "Peut-on être libre en société ?",
+    "Thème": "liberté, société",
+    "Problématique": "La vie en société détruit-elle la liberté, ou est-elle la condition pour l’exercer ?",
+    "Plan": "I. La société limite la liberté naturelle.<br>II. Mais elle la rend possible par des droits et un contrat.<br>III. La liberté reste une conquête et une responsabilité de chacun.",
+    "Citations utiles": "Rousseau, <i>Du contrat social</i> ; Sartre, <i>L’existentialisme est un humanisme</i> ; Beauvoir, <i>Le Deuxième Sexe</i>"
+   }
+  },
+  {
+   "fields": {
+    "Sujet": "Le bonheur est-il le but de l’existence ?",
+    "Thème": "bonheur, existence",
+    "Problématique": "Faut-il chercher le bonheur, ou donner un autre sens à sa vie ?",
+    "Plan": "I. Le bonheur semble la fin naturelle de nos actions.<br>II. Mais l’existence est fragile et parfois absurde.<br>III. Un bonheur lucide, conquis par l’action et la révolte.",
+    "Citations utiles": "Voltaire, <i>Candide</i> ; Pascal, <i>Pensées</i> ; Camus, <i>Le Mythe de Sisyphe</i>"
+   }
+  },
+  {
+   "fields": {
+    "Sujet": "La poésie sert-elle seulement à exprimer les sentiments du poète ?",
+    "Thème": "poésie, temps",
+    "Problématique": "La poésie est-elle l’expression du moi, ou un moyen de dire le monde ?",
+    "Plan": "I. Le lyrisme exprime les émotions du poète.<br>II. Le poète déchiffre aussi le monde et ses correspondances.<br>III. La poésie dépasse le poète lui-même.",
+    "Citations utiles": "Lamartine, « Le Lac » ; Baudelaire, « Correspondances » ; Rimbaud, lettre « du voyant »"
+   }
+  },
+  {
+   "fields": {
+    "Sujet": "Faut-il se méfier du regard des autres ?",
+    "Thème": "autrui, identité",
+    "Problématique": "Le regard d’autrui nous emprisonne-t-il, ou nous aide-t-il à devenir nous-mêmes ?",
+    "Plan": "I. Le regard d’autrui juge et enferme.<br>II. Mais il est nécessaire pour se connaître et aimer.<br>III. Construire son identité avec et contre autrui.",
+    "Citations utiles": "Sartre, <i>Huis clos</i> ; Montaigne, « De l’amitié » ; Beauvoir, <i>Le Deuxième Sexe</i>"
+   }
+  }
+ ]
+}

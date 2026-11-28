@@ -11,6 +11,7 @@ import com.ichi2.anki.cardviewer.CardTemplate
 import com.ichi2.anki.cardviewer.SingleCardSide
 import com.ichi2.anki.cardviewer.TypeAnswer
 import com.ichi2.anki.common.preferences.sharedPrefs
+import com.ichi2.anki.learning.LearningSettings
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.libanki.Decks
@@ -68,6 +69,7 @@ class CardNotificationContent(
                     cardAppearance = appearance,
                     cardTemplate = CardTemplate.load(context),
                     showAudioPlayButtons = false,
+                    learningSettings = LearningSettings.from(context),
                 )
             val questionHtml = renderContext.renderCard(col, card, SingleCardSide.FRONT).html
             val answerHtml = renderContext.renderCard(col, card, SingleCardSide.BACK).html
