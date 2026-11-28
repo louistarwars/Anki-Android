@@ -97,4 +97,27 @@
     <string name="learning_dissertation_grade">Connaissiez-vous bien ce sujet ?</string>
     <string name="learning_dissertation_next">Un autre sujet</string>
     <string name="learning_graded">Noté · de retour dans %s</string>
+    <!-- English words -->
+    <string name="learning_add_word_title">Ajouter un mot anglais</string>
+    <string name="learning_add_word_summary">Crée une carte de vocabulaire avec la phrase du mot, et sa définition, sa phonétique et son audio avec le dictionnaire en ligne</string>
+    <string name="learning_share_label">Carte d’anglais</string>
+    <string name="learning_share_empty">Aucun texte pour créer une carte</string>
+    <string name="learning_word_choose">Touchez les mots de la carte</string>
+    <string name="learning_word_english">Mot ou expression en anglais</string>
+    <string name="learning_word_translation">Traduction en français</string>
+    <string name="learning_word_translation_optional">Facultatif : sinon, la définition anglaise est utilisée</string>
+    <string name="learning_word_context">Phrase d’exemple</string>
+    <string name="learning_word_lookup">Chercher dans le dictionnaire</string>
+    <string name="learning_word_looking_up">Recherche…</string>
+    <string name="learning_word_not_found">Introuvable dans le dictionnaire, ou pas de connexion</string>
+    <string name="learning_word_audio">Ajouter la prononciation</string>
+    <string name="learning_word_add">Ajouter la carte</string>
+    <string name="learning_word_added">« %1$s » ajouté à %2$s</string>
+    <string name="learning_word_known">Déjà dans vos cartes</string>
+    <!-- English reader -->
+    <string name="learning_reader_paste">Collez un texte en anglais</string>
+    <string name="learning_reader_read">Lire</string>
+    <string name="learning_reader_edit">Modifier le texte</string>
+    <string name="learning_reader_coverage">%1$d mots différents · %2$d %% dans vos cartes</string>
+    <string name="learning_reader_hint">Les mots de vos cartes sont en couleur. Touchez un mot pour le voir et l’ajouter à vos cartes</string>
 </resources>

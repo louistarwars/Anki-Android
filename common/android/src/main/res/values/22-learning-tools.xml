@@ -100,4 +100,27 @@
     <string name="learning_dissertation_grade">How well did you know this subject?</string>
     <string name="learning_dissertation_next">Another subject</string>
     <string name="learning_graded" comment="%s is the time until the card is shown again, for example '4d'">Graded · back in %s</string>
+    <!-- English words -->
+    <string name="learning_add_word_title" maxLength="41">Add an English word</string>
+    <string name="learning_add_word_summary">Creates a vocabulary card with the sentence of the word, and its definition, phonetics and audio with the online dictionary</string>
+    <string name="learning_share_label" comment="Name of AnkiDroid in the share menu of other apps, to create a card from an English text" maxLength="28">English card</string>
+    <string name="learning_share_empty">No text to create a card</string>
+    <string name="learning_word_choose">Tap the words of the card</string>
+    <string name="learning_word_english">English word or expression</string>
+    <string name="learning_word_translation">French translation</string>
+    <string name="learning_word_translation_optional">Optional: without it, the English definition is used</string>
+    <string name="learning_word_context">Example sentence</string>
+    <string name="learning_word_lookup">Look up in the dictionary</string>
+    <string name="learning_word_looking_up">Looking up…</string>
+    <string name="learning_word_not_found">Not found in the dictionary, or no connection</string>
+    <string name="learning_word_audio">Add the pronunciation</string>
+    <string name="learning_word_add">Add the card</string>
+    <string name="learning_word_added" comment="%1$s is an English word, %2$s a deck name">‘%1$s’ added to %2$s</string>
+    <string name="learning_word_known">Already in your cards</string>
+    <!-- English reader -->
+    <string name="learning_reader_paste">Paste an English text</string>
+    <string name="learning_reader_read">Read</string>
+    <string name="learning_reader_edit" maxLength="28">Edit the text</string>
+    <string name="learning_reader_coverage" comment="%1$d is a number of different words, %2$d a percentage">%1$d different words · %2$d%% in your cards</string>
+    <string name="learning_reader_hint">Words of your cards are in colour. Tap a word to see it and add it to your cards</string>
 </resources>

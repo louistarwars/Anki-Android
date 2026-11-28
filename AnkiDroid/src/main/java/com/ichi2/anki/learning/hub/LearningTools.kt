@@ -9,6 +9,8 @@ import androidx.fragment.app.Fragment
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.SingleFragmentActivity
 import com.ichi2.anki.learning.LearningFeature
+import com.ichi2.anki.learning.english.AddEnglishWordFragment
+import com.ichi2.anki.learning.english.ReaderFragment
 import com.ichi2.anki.learning.ideas.DissertationFragment
 import com.ichi2.anki.learning.ideas.IdeasFragment
 import kotlin.reflect.KClass
@@ -40,6 +42,18 @@ object LearningTools {
                 CommonString.learning_dissertation_title,
                 CommonString.learning_dissertation_summary,
                 DissertationFragment::class,
+            ),
+            LearningTool(
+                listOf(LearningFeature.READER),
+                CommonString.learning_reader_title,
+                CommonString.learning_reader_summary,
+                ReaderFragment::class,
+            ),
+            LearningTool(
+                listOf(LearningFeature.ENGLISH_NOTE_TYPE, LearningFeature.SHARE_TO_CARD, LearningFeature.DICTIONARY),
+                CommonString.learning_add_word_title,
+                CommonString.learning_add_word_summary,
+                AddEnglishWordFragment::class,
             ),
         )
 }

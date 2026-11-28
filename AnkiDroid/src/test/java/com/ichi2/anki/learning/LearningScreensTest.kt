@@ -2,10 +2,13 @@
 
 package com.ichi2.anki.learning
 
+import android.content.Intent
 import androidx.fragment.app.Fragment
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ichi2.anki.RobolectricTest
 import com.ichi2.anki.SingleFragmentActivity
+import com.ichi2.anki.learning.english.AddEnglishWordFragment
+import com.ichi2.anki.learning.english.ReaderFragment
 import com.ichi2.anki.learning.hub.LearningHubFragment
 import com.ichi2.anki.learning.hub.LearningTools
 import com.ichi2.anki.learning.notetypes.StarterPack
@@ -18,14 +21,12 @@ import kotlin.test.assertNotNull
 /** Every screen of the learning tools opens, with and without content */
 @RunWith(AndroidJUnit4::class)
 class LearningScreensTest : RobolectricTest() {
-    private fun launch(screen: KClass<out Fragment>) {
-        val activity =
-            startActivityNormallyOpenCollectionWithIntent(
-                SingleFragmentActivity::class.java,
-                SingleFragmentActivity.getIntent(targetContext, screen),
-            )
+    private fun launch(screen: KClass<out Fragment>) = launch(SingleFragmentActivity.getIntent(targetContext, screen))
+
+    private fun launch(intent: Intent) {
+        val activity = startActivityNormallyOpenCollectionWithIntent(SingleFragmentActivity::class.java, intent)
         advanceRobolectricLooper()
-        assertNotNull(activity.fragment?.view, screen.simpleName)
+        assertNotNull(activity.fragment?.view, intent.getStringExtra(SingleFragmentActivity.EXTRA_FRAGMENT_NAME))
     }
 
     @Test
@@ -40,5 +41,14 @@ class LearningScreensTest : RobolectricTest() {
         col.addStarterPack(targetContext.assets, StarterPack.ESSAYS)
         col.addStarterPack(targetContext.assets, StarterPack.ENGLISH)
         LearningTools.ALL.forEach { launch(it.screen) }
+    }
+
+    @Test
+    fun `English screens open with a text`() {
+        col.addStarterPack(targetContext.assets, StarterPack.ENGLISH)
+        val text = "Don't give up now!\nIt was actually pure serendipity."
+        launch(ReaderFragment.getIntent(targetContext, text))
+        launch(AddEnglishWordFragment.getIntent(targetContext, text))
+        launch(AddEnglishWordFragment.getIntent(targetContext, "serendipity"))
     }
 }

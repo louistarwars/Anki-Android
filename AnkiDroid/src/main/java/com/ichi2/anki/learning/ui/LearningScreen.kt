@@ -8,6 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.exclude
+import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -28,7 +32,10 @@ import androidx.appcompat.R as AppCompatR
 
 /**
  * A screen of the learning tools: an app bar with [title] and a back arrow, above [content].
- * [content] receives the padding of the app bar.
+ * [content] receives the padding of the app bar (and of the keyboard).
+ *
+ * The screens are shown in a [com.ichi2.anki.SingleFragmentActivity], which already applies the
+ * insets of the system bars: only the keyboard is handled here.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,13 +44,17 @@ fun LearningScaffold(
     onNavigateUp: () -> Unit,
     actions: @Composable RowScope.() -> Unit = {},
     snackbarHostState: SnackbarHostState? = null,
+    bottomBar: @Composable () -> Unit = {},
     content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
         snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
+        contentWindowInsets = WindowInsets.ime.exclude(WindowInsets.navigationBars),
+        bottomBar = bottomBar,
         topBar = {
             TopAppBar(
                 title = { Text(title) },
+                windowInsets = WindowInsets(0),
                 navigationIcon = {
                     IconButton(onClick = onNavigateUp) {
                         Icon(

@@ -503,6 +503,21 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_provider_daily_item" />
         </receiver>
+        <!-- 'English card' in the share menu: enabled by its option, see LearningComponents -->
+        <activity
+            android:name=".learning.english.ShareToCardActivity"
+            android:enabled="false"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:icon="@mipmap/ic_launcher"
+            android:label="@string/learning_share_label"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
         <receiver
             android:name=".cardnotifications.CardNotificationActionReceiver"
             android:enabled="true"
