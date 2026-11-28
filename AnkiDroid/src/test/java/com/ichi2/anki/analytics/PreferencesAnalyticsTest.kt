@@ -87,6 +87,16 @@ class PreferencesAnalyticsTest : RobolectricTest() {
             R.string.card_notifications_continue_key, // cardNotificationsContinue
             R.string.card_notifications_test_key, // cardNotificationsTest
             R.string.card_notifications_channel_settings_key, // cardNotificationsChannelSettings
+            R.string.card_notifications_reply_key,
+            R.string.card_notifications_deck_mode_key,
+            R.string.card_notifications_rotation_decks_key,
+            R.string.card_notifications_morning_deck_key,
+            R.string.card_notifications_afternoon_deck_key,
+            R.string.card_notifications_evening_deck_key,
+            R.string.card_notifications_short_only_key,
+            R.string.card_notifications_max_length_key,
+            R.string.card_notifications_daily_quote_key,
+            R.string.card_notifications_daily_quote_hour_key,
             // French & English learning tools: not reported
             R.string.pref_learning_tools_screen_key,
             R.string.learning_open_hub_key,

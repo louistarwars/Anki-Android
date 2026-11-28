@@ -7,4 +7,5 @@ object UniqueWorkNames {
     const val SYNC_MEDIA = "syncMedia"
     const val CARD_NOTIFICATIONS = "cardNotifications"
     const val CARD_NOTIFICATIONS_NOW = "cardNotificationsNow"
+    const val CARD_NOTIFICATIONS_DAILY_QUOTE = "cardNotificationsDailyQuote"
 }

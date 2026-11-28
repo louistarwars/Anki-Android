@@ -27,6 +27,25 @@ enum class CardNotificationStyle(
     }
 }
 
+/** How the deck of a card notification is chosen */
+enum class DeckMode(
+    val prefValue: String,
+) {
+    /** [CardNotificationSettings.deckId] */
+    SINGLE("single"),
+
+    /** [CardNotificationSettings.rotationDecks], in turn */
+    ROTATION("rotation"),
+
+    /** [CardNotificationSettings.morningDeckId], [CardNotificationSettings.afternoonDeckId], [CardNotificationSettings.eveningDeckId] */
+    TIME_OF_DAY("time_of_day"),
+    ;
+
+    companion object {
+        fun fromPrefValue(value: String?) = entries.firstOrNull { it.prefValue == value } ?: SINGLE
+    }
+}
+
 /**
  * User settings of the 'card notifications' feature: AnkiDroid regularly shows the next due card in
  * a notification, and the card may be graded from the notification.
@@ -45,6 +64,19 @@ data class CardNotificationSettings(
     val style: CardNotificationStyle,
     /** Whether the next due card replaces a card graded from the notification */
     val showNextCardAfterGrading: Boolean,
+    /** Whether the answer can be typed in the notification */
+    val replyEnabled: Boolean = false,
+    val deckMode: DeckMode = DeckMode.SINGLE,
+    val rotationDecks: List<DeckId> = emptyList(),
+    /** `null`: [deckId] */
+    val morningDeckId: DeckId? = null,
+    val afternoonDeckId: DeckId? = null,
+    val eveningDeckId: DeckId? = null,
+    /** If set, cards whose question and answer are longer than this number of characters are skipped */
+    val maxLength: Int? = null,
+    /** Whether a quote is sent every day at [dailyQuoteHour] */
+    val dailyQuote: Boolean = false,
+    val dailyQuoteHour: Int = 8,
 ) {
     companion object {
         val ALLOWED_INTERVALS = listOf(30.minutes, 60.minutes, 120.minutes, 240.minutes)
@@ -66,6 +98,8 @@ data class CardNotificationSettings(
                 keyRes: Int,
                 default: Int,
             ) = string(keyRes, default.toString()).toIntOrNull() ?: default
+
+            fun deck(keyRes: Int): DeckId? = string(keyRes, "0").toLongOrNull()?.takeIf { it != 0L }
 
             val interval =
                 int(R.string.card_notifications_interval_key, DEFAULT_INTERVAL.inWholeMinutes.toInt())
@@ -91,6 +125,26 @@ data class CardNotificationSettings(
                 maxPerDay = int(R.string.card_notifications_max_per_day_key, 20).takeIf { it > 0 },
                 style = CardNotificationStyle.fromPrefValue(prefs.getString(key(R.string.card_notifications_style_key), null)),
                 showNextCardAfterGrading = prefs.getBoolean(key(R.string.card_notifications_continue_key), true),
+                replyEnabled = prefs.getBoolean(key(R.string.card_notifications_reply_key), false),
+                deckMode = DeckMode.fromPrefValue(prefs.getString(key(R.string.card_notifications_deck_mode_key), null)),
+                rotationDecks =
+                    prefs
+                        .getStringSet(key(R.string.card_notifications_rotation_decks_key), emptySet())
+                        .orEmpty()
+                        .mapNotNull { it.toLongOrNull() }
+                        .filter { it != 0L }
+                        .sorted(),
+                morningDeckId = deck(R.string.card_notifications_morning_deck_key),
+                afternoonDeckId = deck(R.string.card_notifications_afternoon_deck_key),
+                eveningDeckId = deck(R.string.card_notifications_evening_deck_key),
+                maxLength =
+                    if (prefs.getBoolean(key(R.string.card_notifications_short_only_key), false)) {
+                        int(R.string.card_notifications_max_length_key, 150)
+                    } else {
+                        null
+                    },
+                dailyQuote = prefs.getBoolean(key(R.string.card_notifications_daily_quote_key), false),
+                dailyQuoteHour = int(R.string.card_notifications_daily_quote_hour_key, 8).coerceIn(0, 23),
             )
         }
     }

@@ -38,6 +38,9 @@ class CardNotificationWorker(
 
         /** A card was graded from the notification, and drawing the next one took too long */
         AFTER_GRADING,
+
+        /** The quote of the day: see [CardNotificationSettings.dailyQuote] */
+        DAILY_QUOTE,
         ;
 
         companion object {
@@ -50,6 +53,18 @@ class CardNotificationWorker(
         val trigger = Trigger.from(inputData.getString(KEY_TRIGGER))
         val settings = CardNotificationSettings.load(context)
         Timber.i("CardNotificationWorker: %s", trigger)
+        if (trigger == Trigger.DAILY_QUOTE) {
+            if (settings.dailyQuote) {
+                try {
+                    CardNotifier.showDailyQuote(context)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.w(e, "could not show the quote of the day")
+                }
+            }
+            return Result.success()
+        }
         if (!settings.enabled) {
             Timber.i("card notifications are disabled")
             return Result.success()

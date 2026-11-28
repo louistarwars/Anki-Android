@@ -13,6 +13,7 @@ import com.ichi2.anki.R
 import com.ichi2.anki.RobolectricTest
 import com.ichi2.anki.common.time.MockTime
 import com.ichi2.anki.common.time.TimeManager
+import com.ichi2.anki.learning.notetypes.addStarterPack
 import com.ichi2.anki.notifications.NotificationId
 import org.junit.Before
 import org.junit.Test
@@ -218,6 +219,101 @@ class CardNotifierTest : RobolectricTest() {
         state: CardNotificationState,
         rating: Rating,
     ) = CardNotifier.grade(targetContext, state, rating, nextCardTimeout = null)
+
+    @Test
+    fun `a typed reply is corrected and the answer shown`() =
+        runTest {
+            val note = addBasicWithTypingNote("capital of France", "Paris")
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = true)
+
+            CardNotifier.reply(targetContext, cardNotification!!.state, "paris")
+
+            val answer = assertNotNull(cardNotification)
+            assertTrue(answer.state.isAnswerShown)
+            assertEquals(note.firstCard().id, answer.state.card.cardId)
+            @Suppress("DEPRECATION")
+            val views = assertNotNull(answer.bigContentView).apply(targetContext, null)
+            assertContains(views.findViewById<android.widget.TextView>(R.id.card_notification_feedback).text.toString(), "100")
+        }
+
+    @Test
+    fun `a reply to a card without a typed field is compared with the first line of the answer`() =
+        runTest {
+            addBasicNote("Capitale de l’Italie ?", "Rome<br>sur le Tibre")
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = true)
+
+            CardNotifier.reply(targetContext, cardNotification!!.state, "Rom")
+
+            @Suppress("DEPRECATION")
+            val views = cardNotification!!.bigContentView.apply(targetContext, null)
+            val feedback = views.findViewById<android.widget.TextView>(R.id.card_notification_feedback).text.toString()
+            assertContains(feedback, "Rome")
+        }
+
+    @Test
+    fun `the reply button is only shown if enabled`() =
+        runTest {
+            addBasicNote("question", "answer")
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = true)
+            assertEquals(0, cardNotification!!.actions?.size ?: 0)
+
+            editPreferences { putBoolean(key(R.string.card_notifications_reply_key), true) }
+            CardNotificationPresenter.cancel(targetContext)
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = false)
+            val reply = cardNotification!!.actions.single()
+            assertEquals(CardNotificationActionReceiver.KEY_REPLY, reply.remoteInputs.single().resultKey)
+        }
+
+    @Test
+    fun `short cards only skips long cards`() =
+        runTest {
+            editPreferences {
+                putBoolean(key(R.string.card_notifications_short_only_key), true)
+                putString(key(R.string.card_notifications_max_length_key), "80")
+            }
+            addBasicNote("long ".repeat(30), "answer")
+            addBasicNote("short", "answer")
+
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = true)
+
+            assertEquals("short", cardNotification?.text)
+        }
+
+    @Test
+    fun `decks are used in turn`() =
+        runTest {
+            val deckA = addDeck("A")
+            val deckB = addDeck("B")
+            col.setDeck(addBasicNote("from A", "answer").cardIds(col), deckA)
+            col.setDeck(addBasicNote("from B", "answer").cardIds(col), deckB)
+            editPreferences {
+                putString(key(R.string.card_notifications_deck_mode_key), DeckMode.ROTATION.prefValue)
+                putStringSet(key(R.string.card_notifications_rotation_decks_key), setOf(deckA.toString(), deckB.toString()))
+            }
+
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = false)
+            val first = cardNotification?.text
+            CardNotifier.showNextCard(targetContext, settings, alert = true, skipIfDisplayed = false)
+            val second = cardNotification?.text
+
+            assertEquals(setOf("from A", "from B"), setOf(first, second))
+        }
+
+    @Test
+    fun `the quote of the day is sent even if card notifications are disabled`() =
+        runTest {
+            editPreferences {
+                putBoolean(key(R.string.card_notifications_enabled_key), false)
+                putBoolean(key(R.string.card_notifications_daily_quote_key), true)
+            }
+            col.addStarterPack(targetContext.assets, com.ichi2.anki.learning.notetypes.StarterPack.QUOTES)
+
+            runWorker(CardNotificationWorker.Trigger.DAILY_QUOTE)
+
+            val quote = assertNotNull(notificationManager.allNotifications.singleOrNull())
+            assertEquals(targetContext.getString(com.ichi2.anki.CommonString.learning_quote_of_the_day), quote.title)
+            assertTrue(quote.text.orEmpty().isNotEmpty())
+        }
 
     private fun setLocalTime(time: LocalDateTime) {
         TimeManager.resetWith(MockTime(time.atZone(ZoneId.systemDefault()).toInstant().toEpochMilli()))

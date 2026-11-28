@@ -30,16 +30,37 @@ import timber.log.Timber
  * @param deckId the deck to study. `null`: the deck currently selected.
  */
 @CheckResult
-fun Collection.queueStateForDeck(deckId: DeckId?): CurrentQueueState? {
+fun Collection.queueStateForDeck(deckId: DeckId?): CurrentQueueState? = withDeckSelected(deckId) { sched.currentQueueState() }
+
+/**
+ * The next cards of the study queue of [deckId], in the order the study screen would show them.
+ * See [queueStateForDeck] for how the deck is selected.
+ *
+ * @param limit the maximum number of cards
+ */
+@CheckResult
+fun Collection.dueCardsForDeck(
+    deckId: DeckId?,
+    limit: Int,
+): List<Card> =
+    withDeckSelected(deckId) {
+        backend.getQueuedCards(fetchLimit = limit, intradayLearningOnly = false).cardsList.map { Card(it.card) }
+    }
+
+/** Runs [block] while [deckId] is selected, then restores the selection: see [queueStateForDeck] */
+private fun <T> Collection.withDeckSelected(
+    deckId: DeckId?,
+    block: Collection.() -> T,
+): T {
     val selectedDeck = decks.getCurrentId()
     if (deckId == null || deckId == selectedDeck || !decks.have(deckId)) {
-        return sched.currentQueueState()
+        return block()
     }
 
     val stepBeforeSelection = undoStatus().lastStep
     decks.select(deckId)
     try {
-        return sched.currentQueueState()
+        return block()
     } finally {
         restoreDeckSelection(selectedDeck, stepBeforeSelection)
     }

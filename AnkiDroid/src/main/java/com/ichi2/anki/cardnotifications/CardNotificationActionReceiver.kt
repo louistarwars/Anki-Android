@@ -4,6 +4,7 @@ package com.ichi2.anki.cardnotifications
 
 import android.content.Context
 import android.content.Intent
+import androidx.core.app.RemoteInput
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.common.android.AnkiBroadcastReceiver
@@ -39,6 +40,17 @@ class CardNotificationActionReceiver : AnkiBroadcastReceiver() {
                     reportingFailures(context, state) { CardNotifier.grade(context, state, rating) }
                 }
             }
+            ACTION_REPLY -> {
+                val typed =
+                    RemoteInput
+                        .getResultsFromIntent(intent)
+                        ?.getCharSequence(KEY_REPLY)
+                        ?.toString()
+                        .orEmpty()
+                runGloballyWithTimeout(TIMEOUT) {
+                    reportingFailures(context, state) { CardNotifier.reply(context, state, typed) }
+                }
+            }
             ACTION_DISMISS -> CardBitmapCache(context).keepOnly(null)
             else -> Timber.w("unknown action")
         }
@@ -70,6 +82,10 @@ class CardNotificationActionReceiver : AnkiBroadcastReceiver() {
         const val ACTION_SHOW_ANSWER = "com.ichi2.anki.cardnotifications.ACTION_SHOW_ANSWER"
         const val ACTION_ANSWER = "com.ichi2.anki.cardnotifications.ACTION_ANSWER"
         const val ACTION_DISMISS = "com.ichi2.anki.cardnotifications.ACTION_DISMISS"
+        const val ACTION_REPLY = "com.ichi2.anki.cardnotifications.ACTION_REPLY"
+
+        /** The text typed with 'Reply', in the [RemoteInput] results */
+        const val KEY_REPLY = "com.ichi2.anki.cardnotifications.REPLY"
 
         /** [Rating.getNumber] of the pressed answer button */
         const val EXTRA_RATING = "com.ichi2.anki.cardnotifications.RATING"

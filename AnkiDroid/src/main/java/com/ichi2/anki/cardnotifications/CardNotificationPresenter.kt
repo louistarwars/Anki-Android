@@ -19,12 +19,14 @@ import androidx.annotation.VisibleForTesting
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.app.PendingIntentCompat
+import androidx.core.app.RemoteInput
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.IntentHandler
 import com.ichi2.anki.NotificationChannel
 import com.ichi2.anki.R
 import com.ichi2.anki.common.permissions.canPostNotifications
+import com.ichi2.anki.learning.DailyItem
 import com.ichi2.anki.libanki.CardId
 import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.notifications.NotificationId
@@ -64,7 +66,11 @@ object CardNotificationPresenter {
     private const val REQUEST_SHOW_ANSWER = 1
     private const val REQUEST_OPEN = 2
     private const val REQUEST_DISMISS = 3
+    private const val REQUEST_REPLY = 4
+    private const val REQUEST_DAILY_QUOTE = 5
     private const val REQUEST_ANSWER_BASE = 10
+
+    private const val DAILY_QUOTE_TAG = "com.ichi2.anki.daily_quote"
 
     private val ratings = listOf(Rating.AGAIN, Rating.HARD, Rating.GOOD, Rating.EASY)
 
@@ -99,6 +105,7 @@ object CardNotificationPresenter {
         bitmap: Bitmap?,
         style: CardNotificationStyle,
         alert: Boolean,
+        replyEnabled: Boolean = false,
     ) {
         val colors = themeColors(context)
         val views = RemoteViews(context.packageName, R.layout.view_card_notification_question)
@@ -114,7 +121,59 @@ object CardNotificationPresenter {
             baseBuilder(context, state, alert)
                 .setContentText(collapsedText(context, state.questionText, state.hasRichContent))
                 .setCustomBigContentView(views)
+        if (replyEnabled) builder.addAction(replyAction(context, state))
         post(context, builder, state.card.cardId)
+    }
+
+    /** 'Reply': the answer is typed in the notification, then corrected word by word */
+    private fun replyAction(
+        context: Context,
+        state: CardNotificationState,
+    ): NotificationCompat.Action {
+        val intent =
+            Intent(context, CardNotificationActionReceiver::class.java)
+                .setAction(CardNotificationActionReceiver.ACTION_REPLY)
+                .also { state.writeTo(it) }
+        // mutable: the system adds the typed text to the intent
+        val pendingIntent = PendingIntentCompat.getBroadcast(context, REQUEST_REPLY, intent, PendingIntent.FLAG_UPDATE_CURRENT, true)!!
+        val remoteInput =
+            RemoteInput
+                .Builder(CardNotificationActionReceiver.KEY_REPLY)
+                .setLabel(context.getString(CommonString.card_notifications_reply_hint))
+                .build()
+        return NotificationCompat.Action
+            .Builder(R.drawable.ic_star_notify, context.getString(CommonString.card_notifications_reply_action), pendingIntent)
+            .addRemoteInput(remoteInput)
+            .setAllowGeneratedReplies(false)
+            .build()
+    }
+
+    /** Shows the quote of the day, to read */
+    @SuppressLint("MissingPermission") // checked by canPostNotifications
+    fun showDailyQuote(
+        context: Context,
+        item: DailyItem,
+    ) {
+        if (!canPostNotifications(context)) return
+        val text = if (item.detail.isEmpty()) item.text else "${item.text}\n— ${item.detail}"
+        val open = Intent(context, IntentHandler::class.java).setFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        val builder =
+            NotificationCompat
+                .Builder(context, NotificationChannel.CARD_NOTIFICATIONS.id)
+                .setSmallIcon(R.drawable.ic_star_notify)
+                .setColor(context.getColor(CommonR.color.material_light_blue_700))
+                .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
+                .setContentTitle(context.getString(CommonString.learning_quote_of_the_day))
+                .setContentText(item.text)
+                .setStyle(NotificationCompat.BigTextStyle().bigText(text))
+                .setContentIntent(
+                    PendingIntentCompat.getActivity(context, REQUEST_DAILY_QUOTE, open, PendingIntent.FLAG_UPDATE_CURRENT, false),
+                ).setAutoCancel(true)
+        try {
+            NotificationManagerCompat.from(context).notify(DAILY_QUOTE_TAG, NotificationId.DAILY_QUOTE, builder.build())
+        } catch (e: SecurityException) {
+            Timber.w(e, "notification permission revoked")
+        }
     }
 
     /** Shows the answer of a card, with the 4 answer buttons */
@@ -123,10 +182,15 @@ object CardNotificationPresenter {
         state: CardNotificationState,
         bitmap: Bitmap?,
         style: CardNotificationStyle,
+        feedback: String? = null,
     ) {
         val colors = themeColors(context)
         val views = RemoteViews(context.packageName, R.layout.view_card_notification_answer)
         views.setCardContent(context, bitmap, state.answerText, state.hasRichContent, style)
+        if (feedback != null) {
+            views.setTextViewText(R.id.card_notification_feedback, feedback)
+            views.setViewVisibility(R.id.card_notification_feedback, View.VISIBLE)
+        }
 
         val buttons =
             listOf(

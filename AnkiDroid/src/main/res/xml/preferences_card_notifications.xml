@@ -67,6 +67,71 @@
         android:key="@string/card_notifications_test_key"
         android:title="@string/card_notifications_test_title"
         android:summary="@string/card_notifications_test_summary" />
+    <PreferenceCategory android:title="@string/card_notifications_category_more">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="@string/card_notifications_enabled_key"
+            android:key="@string/card_notifications_reply_key"
+            android:title="@string/card_notifications_reply_title"
+            android:summary="@string/card_notifications_reply_summary" />
+        <ListPreference
+            android:defaultValue="single"
+            android:dependency="@string/card_notifications_enabled_key"
+            android:entries="@array/card_notifications_deck_mode_labels"
+            android:entryValues="@array/card_notifications_deck_mode_values"
+            android:key="@string/card_notifications_deck_mode_key"
+            android:title="@string/card_notifications_deck_mode_title"
+            app:useSimpleSummaryProvider="true" />
+        <MultiSelectListPreference
+            android:dependency="@string/card_notifications_enabled_key"
+            android:key="@string/card_notifications_rotation_decks_key"
+            android:title="@string/card_notifications_rotation_decks_title" />
+        <ListPreference
+            android:defaultValue="0"
+            android:dependency="@string/card_notifications_enabled_key"
+            android:key="@string/card_notifications_morning_deck_key"
+            android:title="@string/card_notifications_morning_deck_title"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="0"
+            android:dependency="@string/card_notifications_enabled_key"
+            android:key="@string/card_notifications_afternoon_deck_key"
+            android:title="@string/card_notifications_afternoon_deck_title"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="0"
+            android:dependency="@string/card_notifications_enabled_key"
+            android:key="@string/card_notifications_evening_deck_key"
+            android:title="@string/card_notifications_evening_deck_title"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:dependency="@string/card_notifications_enabled_key"
+            android:key="@string/card_notifications_short_only_key"
+            android:title="@string/card_notifications_short_only_title"
+            android:summary="@string/card_notifications_short_only_summary" />
+        <ListPreference
+            android:defaultValue="150"
+            android:dependency="@string/card_notifications_short_only_key"
+            android:entries="@array/card_notifications_max_length_labels"
+            android:entryValues="@array/card_notifications_max_length_values"
+            android:key="@string/card_notifications_max_length_key"
+            android:title="@string/card_notifications_max_length_title"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+    <PreferenceCategory android:title="@string/card_notifications_category_daily_quote">
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="@string/card_notifications_daily_quote_key"
+            android:title="@string/card_notifications_daily_quote_title"
+            android:summary="@string/card_notifications_daily_quote_summary" />
+        <ListPreference
+            android:defaultValue="8"
+            android:dependency="@string/card_notifications_daily_quote_key"
+            android:key="@string/card_notifications_daily_quote_hour_key"
+            android:title="@string/card_notifications_daily_quote_hour_title"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
     <Preference
         android:key="@string/card_notifications_channel_settings_key"
         android:title="@string/card_notifications_channel_settings_title"

@@ -8,6 +8,7 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.preference.ListPreference
+import androidx.preference.MultiSelectListPreference
 import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.ichi2.anki.CollectionManager.withCol
@@ -15,6 +16,7 @@ import com.ichi2.anki.CommonString
 import com.ichi2.anki.NotificationChannel
 import com.ichi2.anki.R
 import com.ichi2.anki.cardnotifications.CardNotificationScheduler
+import com.ichi2.anki.cardnotifications.DeckMode
 import com.ichi2.anki.common.permissions.canPostNotifications
 import com.ichi2.anki.launchCatchingTask
 import com.ichi2.anki.snackbar.showSnackbar
@@ -45,6 +47,8 @@ class CardNotificationsSettingsFragment : SettingsFragment() {
         setOf(
             getString(R.string.card_notifications_enabled_key),
             getString(R.string.card_notifications_interval_key),
+            getString(R.string.card_notifications_daily_quote_key),
+            getString(R.string.card_notifications_daily_quote_hour_key),
         )
     }
 
@@ -99,21 +103,61 @@ class CardNotificationsSettingsFragment : SettingsFragment() {
         }
     }
 
-    /** Lists the decks of the collection, after 'Currently selected deck' */
+    /** Lists the decks of the collection in the deck preferences */
     private fun setupDeckPreference() {
         val deckPreference = requirePreference<ListPreference>(R.string.card_notifications_deck_key)
+        val slotPreferences =
+            listOf(
+                R.string.card_notifications_morning_deck_key,
+                R.string.card_notifications_afternoon_deck_key,
+                R.string.card_notifications_evening_deck_key,
+            ).map { requirePreference<ListPreference>(it) }
+        val rotationPreference = requirePreference<MultiSelectListPreference>(R.string.card_notifications_rotation_decks_key)
+        val modePreference = requirePreference<ListPreference>(R.string.card_notifications_deck_mode_key)
+
         val currentDeck = getString(CommonString.card_notifications_current_deck)
+        val sameDeck = getString(CommonString.card_notifications_same_deck)
         deckPreference.entries = arrayOf(currentDeck)
         deckPreference.entryValues = arrayOf(CURRENT_DECK_VALUE)
+        for (preference in slotPreferences) {
+            preference.entries = arrayOf(sameDeck)
+            preference.entryValues = arrayOf(CURRENT_DECK_VALUE)
+        }
+        rotationPreference.entries = emptyArray()
+        rotationPreference.entryValues = emptyArray()
+
+        fun updateDeckModeVisibility(mode: String?) {
+            val deckMode = DeckMode.fromPrefValue(mode)
+            rotationPreference.isVisible = deckMode == DeckMode.ROTATION
+            slotPreferences.forEach { it.isVisible = deckMode == DeckMode.TIME_OF_DAY }
+        }
+        updateDeckModeVisibility(modePreference.value)
+        modePreference.setOnPreferenceChangeListener { _, newValue ->
+            updateDeckModeVisibility(newValue as String)
+            true
+        }
+
         launchCatchingTask {
             val decks = withCol { decks.allNamesAndIds(skipEmptyDefault = true) }
             if (!isAdded) return@launchCatchingTask
-            deckPreference.entries = arrayOf(currentDeck) + decks.map { it.name }
-            deckPreference.entryValues = arrayOf(CURRENT_DECK_VALUE) + decks.map { it.id.toString() }
+            val names = decks.map { it.name }
+            val ids = decks.map { it.id.toString() }
+            deckPreference.entries = arrayOf(currentDeck) + names
+            deckPreference.entryValues = arrayOf(CURRENT_DECK_VALUE) + ids
             // a deleted deck falls back to the current deck
             if (deckPreference.value !in deckPreference.entryValues.map { it.toString() }) {
                 deckPreference.value = CURRENT_DECK_VALUE
             }
+            for (preference in slotPreferences) {
+                preference.entries = arrayOf(sameDeck) + names
+                preference.entryValues = arrayOf(CURRENT_DECK_VALUE) + ids
+                if (preference.value !in preference.entryValues.map { it.toString() }) {
+                    preference.value = CURRENT_DECK_VALUE
+                }
+            }
+            rotationPreference.entries = names.toTypedArray()
+            rotationPreference.entryValues = ids.toTypedArray()
+            rotationPreference.values = rotationPreference.values.filter { it in ids }.toSet()
         }
     }
 
@@ -125,7 +169,8 @@ class CardNotificationsSettingsFragment : SettingsFragment() {
         val values = hours.map { it.toString() }.toTypedArray<CharSequence>()
         val start = requirePreference<ListPreference>(R.string.card_notifications_quiet_start_key)
         val end = requirePreference<ListPreference>(R.string.card_notifications_quiet_end_key)
-        for (preference in listOf(start, end)) {
+        val dailyQuoteHour = requirePreference<ListPreference>(R.string.card_notifications_daily_quote_hour_key)
+        for (preference in listOf(start, end, dailyQuoteHour)) {
             preference.entries = labels
             preference.entryValues = values
         }

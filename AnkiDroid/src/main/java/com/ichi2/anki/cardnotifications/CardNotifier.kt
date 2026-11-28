@@ -4,11 +4,20 @@ package com.ichi2.anki.cardnotifications
 
 import android.content.Context
 import android.graphics.Bitmap
+import androidx.core.content.edit
 import anki.scheduler.CardAnswer.Rating
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.CommonString
+import com.ichi2.anki.backend.stripHTML
 import com.ichi2.anki.cardviewer.SingleCardSide
+import com.ichi2.anki.cardviewer.TypeAnswer
 import com.ichi2.anki.common.time.TimeManager
+import com.ichi2.anki.learning.DailyItem
+import com.ichi2.anki.learning.DailyItems.dailyItem
+import com.ichi2.anki.learning.LearningSettings
+import com.ichi2.anki.learning.compare.TolerantComparison
+import com.ichi2.anki.libanki.Card
+import com.ichi2.anki.libanki.Collection
 import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.observability.ChangeManager
 import com.ichi2.themes.Themes
@@ -18,7 +27,13 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import net.ankiweb.rsdroid.BackendException
+import net.ankiweb.rsdroid.exceptions.BackendNotFoundException
 import timber.log.Timber
+import java.time.Instant
+import java.time.LocalDate
+import java.time.LocalDateTime
+import java.time.ZoneId
+import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
 
@@ -55,13 +70,28 @@ object CardNotifier {
         val appContext = context.applicationContext
         withContext(Dispatchers.Main) { Themes.updateCurrentTheme(appContext) }
 
+        val now = LocalDateTime.ofInstant(Instant.ofEpochMilli(TimeManager.time.intTimeMS()), ZoneId.systemDefault())
+        val stateStore = CardNotificationWorker.stateStore(appContext)
+        val rotationIndex = stateStore.getInt(PREF_ROTATION_INDEX, 0)
+        val candidateDecks = NotificationDeckChooser.candidateDecks(settings, now.toLocalTime(), rotationIndex)
+
         val picked =
             withCol {
-                val queueState = queueStateForDeck(settings.deckId) ?: return@withCol null
-                val studyDeckId = settings.deckId?.takeIf { decks.have(it) } ?: decks.getCurrentId()
-                studyDeckId to CardNotificationContent.build(context, this, queueState.topCard)
+                for ((offset, deck) in candidateDecks.withIndex()) {
+                    val card = pickCard(deck, settings.maxLength) ?: continue
+                    val studyDeckId =
+                        deck?.takeIf { decks.have(it) }
+                            ?: settings.deckId?.takeIf { decks.have(it) }
+                            ?: decks.getCurrentId()
+                    return@withCol Triple(studyDeckId, CardNotificationContent.build(context, this, card), offset)
+                }
+                null
             } ?: return ShowResult.NOTHING_DUE
-        val (studyDeckId, content) = picked
+        val (studyDeckId, content, offset) = picked
+        if (settings.deckMode == DeckMode.ROTATION) {
+            // the next notification comes from the next deck in turn
+            stateStore.edit { putInt(PREF_ROTATION_INDEX, rotationIndex + offset + 1) }
+        }
 
         if (skipIfDisplayed && CardNotificationPresenter.displayedCardId(appContext) == content.notifiedCard.cardId) {
             Timber.i("card notification: card already displayed")
@@ -96,14 +126,108 @@ object CardNotifier {
 
         // a new notification alerts the user, an update of the existing one doesn't
         if (alert) CardNotificationPresenter.cancel(appContext)
-        CardNotificationPresenter.showQuestion(appContext, state, front, settings.style, alert)
+        CardNotificationPresenter.showQuestion(appContext, state, front, settings.style, alert, settings.replyEnabled)
         return ShowResult.SHOWN
     }
 
-    /** Replaces the question by the answer and the answer buttons */
+    /**
+     * The card of [deckId] to show: the top of its study queue. With [maxLength], the first card of the
+     * queue whose text is short enough.
+     */
+    private fun Collection.pickCard(
+        deckId: DeckId?,
+        maxLength: Int?,
+    ): Card? {
+        if (maxLength == null) return queueStateForDeck(deckId)?.topCard
+        return dueCardsForDeck(deckId, SHORT_CARD_CANDIDATES).firstOrNull { card ->
+            val question = CardNotificationContent.htmlToPlainText(card.question(this))
+            val answer = CardNotificationContent.htmlToPlainText(CardNotificationContent.answerWithoutQuestion(card.answer(this)))
+            question.length + answer.length <= maxLength
+        }
+    }
+
+    /**
+     * Shows the answer, with the correction of the answer [typed] in the notification.
+     *
+     * The answer is compared word by word ([TolerantComparison]) with the field of `{{type:…}}` if the card
+     * has one, else with the first line of the answer.
+     */
+    suspend fun reply(
+        context: Context,
+        state: CardNotificationState,
+        typed: String,
+    ) {
+        val learningSettings = LearningSettings.from(context)
+        val (expected, variants) =
+            try {
+                withCol {
+                    val card = getCard(state.card.cardId)
+                    val typeAnswer = TypeAnswer(useInputTag = false, autoFocus = false, tolerantComparison = TolerantComparison.Options())
+                    typeAnswer.updateInfo(this, card, context.resources)
+                    val fromTypeField = typeAnswer.correct?.let { stripHTML(it).trim() }?.takeIf { it.isNotEmpty() }
+                    (fromTypeField ?: firstLine(state.answerText)) to typeAnswer.acceptedVariants
+                }
+            } catch (e: BackendNotFoundException) {
+                firstLine(state.answerText) to emptyList()
+            }
+        val result =
+            TolerantComparison.compareBest(
+                listOf(expected) + variants,
+                typed,
+                TolerantComparison.Options(ignoreAccents = learningSettings.ignoreAccents),
+            )
+        val feedback =
+            buildString {
+                append(
+                    context.getString(
+                        CommonString.card_notifications_reply_feedback,
+                        (result.score * 100).roundToInt(),
+                        CardNotificationPresenter.ratingLabel(context, result.suggestedRating),
+                    ),
+                )
+                val typos = result.words.filter { it.status == TolerantComparison.WordStatus.TYPO }
+                if (typos.isNotEmpty()) {
+                    append('\n')
+                    append(
+                        context.getString(
+                            CommonString.card_notifications_reply_typos,
+                            typos.joinToString(", ") { "${it.typed} → ${it.text}" },
+                        ),
+                    )
+                }
+                val missing = result.words.filter { it.status == TolerantComparison.WordStatus.MISSING }.map { it.text }
+                if (missing.isNotEmpty()) {
+                    append('\n')
+                    append(context.getString(CommonString.card_notifications_reply_missing, missing.joinToString(" ")))
+                }
+            }
+        showAnswer(context, state, feedback)
+    }
+
+    private fun firstLine(text: String) =
+        text
+            .lineSequence()
+            .map { it.trim() }
+            .firstOrNull { it.isNotEmpty() }
+            .orEmpty()
+
+    /** Sends the quote of the day, from the notes of the Quote note type */
+    suspend fun showDailyQuote(context: Context): Boolean {
+        val appContext = context.applicationContext
+        val today = LocalDate.ofInstant(Instant.ofEpochMilli(TimeManager.time.intTimeMS()), ZoneId.systemDefault())
+        val item = withCol { dailyItem(today, setOf(DailyItem.Kind.QUOTE)) } ?: return false
+        CardNotificationPresenter.showDailyQuote(appContext, item)
+        return true
+    }
+
+    /**
+     * Replaces the question by the answer and the answer buttons
+     * @param feedback the correction of an answer typed in the notification
+     */
     suspend fun showAnswer(
         context: Context,
         state: CardNotificationState,
+        feedback: String? = null,
     ) {
         val appContext = context.applicationContext
         val settings = CardNotificationSettings.load(appContext)
@@ -135,7 +259,7 @@ object CardNotifier {
         }
 
         val answerState = state.copy(answerShownAt = TimeManager.time.intTimeMS(), answerButtonLabels = labels)
-        CardNotificationPresenter.showAnswer(appContext, answerState, back, settings.style)
+        CardNotificationPresenter.showAnswer(appContext, answerState, back, settings.style, feedback)
     }
 
     /**
@@ -247,6 +371,11 @@ object CardNotifier {
         }
         return result
     }
+
+    private const val PREF_ROTATION_INDEX = "cardNotificationsRotationIndex"
+
+    /** With [CardNotificationSettings.maxLength], the number of due cards considered */
+    private const val SHORT_CARD_CANDIDATES = 30
 
     private suspend fun render(
         context: Context,
