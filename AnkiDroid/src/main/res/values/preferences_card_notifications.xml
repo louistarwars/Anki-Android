@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,DuplicateCrowdInStrings">
+    <!-- Card notifications -->
+    <string name="pref_card_notifications_screen_key">cardNotificationsScreen</string>
+    <string name="card_notifications_enabled_key">cardNotificationsEnabled</string>
+    <string name="card_notifications_deck_key">cardNotificationsDeck</string>
+    <string name="card_notifications_interval_key">cardNotificationsInterval</string>
+    <string name="card_notifications_quiet_hours_key">cardNotificationsQuietHours</string>
+    <string name="card_notifications_quiet_start_key">cardNotificationsQuietStart</string>
+    <string name="card_notifications_quiet_end_key">cardNotificationsQuietEnd</string>
+    <string name="card_notifications_max_per_day_key">cardNotificationsMaxPerDay</string>
+    <string name="card_notifications_style_key">cardNotificationsStyle</string>
+    <string name="card_notifications_continue_key">cardNotificationsContinue</string>
+    <string name="card_notifications_test_key">cardNotificationsTest</string>
+    <string name="card_notifications_channel_settings_key">cardNotificationsChannelSettings</string>
+
+    <string-array name="card_notifications_interval_labels">
+        <item>@string/card_notifications_every_30_minutes</item>
+        <item>@string/card_notifications_every_hour</item>
+        <item>@string/card_notifications_every_2_hours</item>
+        <item>@string/card_notifications_every_4_hours</item>
+    </string-array>
+    <string-array name="card_notifications_interval_values">
+        <item>30</item>
+        <item>60</item>
+        <item>120</item>
+        <item>240</item>
+    </string-array>
+
+    <string-array name="card_notifications_max_per_day_labels">
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>50</item>
+        <item>100</item>
+        <item>@string/card_notifications_no_limit</item>
+    </string-array>
+    <string-array name="card_notifications_max_per_day_values">
+        <item>5</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>50</item>
+        <item>100</item>
+        <item>0</item>
+    </string-array>
+
+    <string-array name="card_notifications_style_labels">
+        <item>@string/card_notifications_style_card</item>
+        <item>@string/card_notifications_style_text</item>
+    </string-array>
+    <string-array name="card_notifications_style_values">
+        <item>card</item>
+        <item>text</item>
+    </string-array>
+
+    <string-array name="card_notifications_summary_entries">
+        <item>@string/card_notifications_summary_review</item>
+        <item>@string/card_notifications_quiet_hours_title</item>
+    </string-array>
+</resources>

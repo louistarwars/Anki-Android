@@ -493,6 +493,11 @@
             android:exported="false"
             />
         <receiver
+            android:name=".cardnotifications.CardNotificationActionReceiver"
+            android:enabled="true"
+            android:exported="false"
+            />
+        <receiver
             android:name=".services.BootService"
             android:enabled="true"
             android:exported="false"

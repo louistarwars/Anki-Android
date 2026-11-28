@@ -30,6 +30,7 @@ class PreferenceFragmentsProvider : TestParameterValuesProvider() {
                 CustomSyncServerSettingsFragment::class,
                 NotificationsSettingsFragment::class,
                 ScheduleRemindersFragment::class,
+                CardNotificationsSettingsFragment::class,
                 AppearanceSettingsFragment::class,
                 CustomButtonsSettingsFragment::class,
                 ControlsSettingsFragment::class,

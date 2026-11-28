@@ -68,6 +68,15 @@
         app:summaryEntries="@array/review_reminders_summary_entries">
     </com.ichi2.preferences.HeaderPreference>
 
+    <!-- Card notifications -->
+    <com.ichi2.preferences.HeaderPreference
+        android:fragment="com.ichi2.anki.preferences.CardNotificationsSettingsFragment"
+        android:key="@string/pref_card_notifications_screen_key"
+        android:title="@string/card_notifications_title"
+        android:icon="@drawable/ic_notifications"
+        app:summaryEntries="@array/card_notifications_summary_entries">
+    </com.ichi2.preferences.HeaderPreference>
+
     <!-- Appearance Preferences  -->
     <com.ichi2.preferences.HeaderPreference
         android:fragment="com.ichi2.anki.preferences.AppearanceSettingsFragment"

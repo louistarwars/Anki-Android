@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/card_notifications_title"
+    android:key="@string/pref_card_notifications_screen_key">
+    <SwitchPreferenceCompat
+        android:defaultValue="false"
+        android:key="@string/card_notifications_enabled_key"
+        android:title="@string/card_notifications_enable_title"
+        android:summary="@string/card_notifications_enable_summary" />
+    <ListPreference
+        android:defaultValue="0"
+        android:dependency="@string/card_notifications_enabled_key"
+        android:key="@string/card_notifications_deck_key"
+        android:title="@string/card_notifications_deck_title"
+        app:useSimpleSummaryProvider="true" />
+    <ListPreference
+        android:defaultValue="60"
+        android:dependency="@string/card_notifications_enabled_key"
+        android:entries="@array/card_notifications_interval_labels"
+        android:entryValues="@array/card_notifications_interval_values"
+        android:key="@string/card_notifications_interval_key"
+        android:title="@string/card_notifications_interval_title"
+        app:useSimpleSummaryProvider="true" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:dependency="@string/card_notifications_enabled_key"
+        android:key="@string/card_notifications_quiet_hours_key"
+        android:title="@string/card_notifications_quiet_hours_title" />
+    <ListPreference
+        android:defaultValue="22"
+        android:dependency="@string/card_notifications_quiet_hours_key"
+        android:key="@string/card_notifications_quiet_start_key"
+        android:title="@string/card_notifications_quiet_start_title"
+        app:useSimpleSummaryProvider="true" />
+    <ListPreference
+        android:defaultValue="8"
+        android:dependency="@string/card_notifications_quiet_hours_key"
+        android:key="@string/card_notifications_quiet_end_key"
+        android:title="@string/card_notifications_quiet_end_title"
+        app:useSimpleSummaryProvider="true" />
+    <ListPreference
+        android:defaultValue="20"
+        android:dependency="@string/card_notifications_enabled_key"
+        android:entries="@array/card_notifications_max_per_day_labels"
+        android:entryValues="@array/card_notifications_max_per_day_values"
+        android:key="@string/card_notifications_max_per_day_key"
+        android:title="@string/card_notifications_max_per_day_title"
+        app:useSimpleSummaryProvider="true" />
+    <ListPreference
+        android:defaultValue="card"
+        android:dependency="@string/card_notifications_enabled_key"
+        android:entries="@array/card_notifications_style_labels"
+        android:entryValues="@array/card_notifications_style_values"
+        android:key="@string/card_notifications_style_key"
+        android:title="@string/card_notifications_style_title"
+        app:useSimpleSummaryProvider="true" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:dependency="@string/card_notifications_enabled_key"
+        android:key="@string/card_notifications_continue_key"
+        android:title="@string/card_notifications_continue_title"
+        android:summary="@string/card_notifications_continue_summary" />
+    <Preference
+        android:dependency="@string/card_notifications_enabled_key"
+        android:key="@string/card_notifications_test_key"
+        android:title="@string/card_notifications_test_title"
+        android:summary="@string/card_notifications_test_summary" />
+    <Preference
+        android:key="@string/card_notifications_channel_settings_key"
+        android:title="@string/card_notifications_channel_settings_title"
+        android:summary="@string/card_notifications_channel_settings_summary" />
+</PreferenceScreen>

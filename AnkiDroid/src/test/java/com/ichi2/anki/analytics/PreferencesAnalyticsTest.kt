@@ -47,6 +47,7 @@ class PreferencesAnalyticsTest : RobolectricTest() {
             R.string.pref_backups_screen_key, // backupsScreen
             R.string.pref_backups_help_key, // backups_help
             R.string.pref_review_reminders_screen_key, // reviewRemindersScreen
+            R.string.pref_card_notifications_screen_key, // cardNotificationsScreen
             R.string.pref_backup_limits_screen_key, // backupLimitsScreen
             R.string.about_screen_key, // aboutScreen
             R.string.pref_switch_profile_screen_key, // switchProfileScreen
@@ -74,6 +75,18 @@ class PreferencesAnalyticsTest : RobolectricTest() {
             R.string.pref_notifications_vibrate_key, // widgetVibrate
             // Blink light
             R.string.pref_notifications_blink_key, // widgetBlink
+            // Card notifications: not reported
+            R.string.card_notifications_enabled_key, // cardNotificationsEnabled
+            R.string.card_notifications_deck_key, // cardNotificationsDeck
+            R.string.card_notifications_interval_key, // cardNotificationsInterval
+            R.string.card_notifications_quiet_hours_key, // cardNotificationsQuietHours
+            R.string.card_notifications_quiet_start_key, // cardNotificationsQuietStart
+            R.string.card_notifications_quiet_end_key, // cardNotificationsQuietEnd
+            R.string.card_notifications_max_per_day_key, // cardNotificationsMaxPerDay
+            R.string.card_notifications_style_key, // cardNotificationsStyle
+            R.string.card_notifications_continue_key, // cardNotificationsContinue
+            R.string.card_notifications_test_key, // cardNotificationsTest
+            R.string.card_notifications_channel_settings_key, // cardNotificationsChannelSettings
             // potential personal data
             R.string.sync_account_key, // syncAccount
             R.string.custom_sync_server_collection_url_key, // syncBaseUrl

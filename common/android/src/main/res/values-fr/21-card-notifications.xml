@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="card_notifications_title">Cartes en notification</string>
+    <string name="card_notifications_summary_review">Réviser depuis une notification</string>
+
+    <string name="card_notifications_enable_title">M’envoyer des cartes en notification</string>
+    <string name="card_notifications_enable_summary">Affiche régulièrement la prochaine carte due. Révélez la réponse et notez-la sans ouvrir AnkiDroid</string>
+    <string name="card_notifications_deck_title">Paquet à réviser</string>
+    <string name="card_notifications_current_deck">Paquet sélectionné actuellement</string>
+    <string name="card_notifications_interval_title">Fréquence</string>
+    <string name="card_notifications_every_30_minutes">Toutes les 30 minutes</string>
+    <string name="card_notifications_every_hour">Toutes les heures</string>
+    <string name="card_notifications_every_2_hours">Toutes les 2 heures</string>
+    <string name="card_notifications_every_4_hours">Toutes les 4 heures</string>
+    <string name="card_notifications_interval_note">Android peut retarder les notifications de quelques minutes pour économiser la batterie</string>
+    <string name="card_notifications_quiet_hours_title">Heures silencieuses</string>
+    <string name="card_notifications_quiet_hours_summary">Aucune carte entre %1$s et %2$s</string>
+    <string name="card_notifications_quiet_start_title">Début des heures silencieuses</string>
+    <string name="card_notifications_quiet_end_title">Fin des heures silencieuses</string>
+    <string name="card_notifications_max_per_day_title">Maximum par jour</string>
+    <string name="card_notifications_no_limit">Sans limite</string>
+    <string name="card_notifications_style_title">Aspect de la notification</string>
+    <string name="card_notifications_style_card">Design de la carte, comme à l’écran d’étude</string>
+    <string name="card_notifications_style_text">Texte brut</string>
+    <string name="card_notifications_continue_title">Afficher la carte suivante après la note</string>
+    <string name="card_notifications_continue_summary">Continuer à réviser depuis la notification tant que des cartes sont dues</string>
+    <string name="card_notifications_test_title">Envoyer une carte maintenant</string>
+    <string name="card_notifications_test_summary">Affiche tout de suite la prochaine carte due, sans tenir compte des heures silencieuses ni du maximum par jour</string>
+    <string name="card_notifications_channel_settings_title">Son et vibration</string>
+    <string name="card_notifications_channel_settings_summary">Choisir comment les cartes vous alertent, dans les paramètres d’Android</string>
+    <string name="card_notifications_permission_required">Autorisez AnkiDroid à envoyer des notifications pour recevoir des cartes</string>
+
+    <string name="card_notifications_public_title">Une carte est prête à être révisée</string>
+    <string name="card_notifications_media_hint">Déployez la notification pour voir la carte</string>
+    <string name="card_notifications_rich_content_hint">Cette carte contient des images ou des formules. Touchez pour l’ouvrir dans AnkiDroid</string>
+    <string name="card_notifications_render_failed_hint">Cette carte n’a pas pu être dessinée ici. Touchez pour l’ouvrir dans AnkiDroid</string>
+    <string name="card_notifications_graded">%1$s · de retour dans %2$s</string>
+    <string name="card_notifications_already_reviewed">Cette carte a déjà été révisée dans AnkiDroid</string>
+    <string name="card_notifications_all_done">Plus aucune carte due dans %s</string>
+    <string name="card_notifications_grading_failed">La carte n’a pas pu être notée. Ouvrez AnkiDroid pour la réviser</string>
+    <string name="card_notifications_card_sent">Une carte a été envoyée dans vos notifications</string>
+    <string name="card_notifications_nothing_due">Aucune carte n’est due dans ce paquet pour le moment</string>
+</resources>

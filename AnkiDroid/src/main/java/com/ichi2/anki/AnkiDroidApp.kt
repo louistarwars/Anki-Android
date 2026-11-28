@@ -27,6 +27,7 @@ import com.ichi2.anki.analytics.initializeAnalytics
 import com.ichi2.anki.analytics.launchPreviousAnrReporting
 import com.ichi2.anki.browser.IdsFile
 import com.ichi2.anki.browser.SharedPreferencesLastDeckIdRepository
+import com.ichi2.anki.cardnotifications.CardNotificationScheduler
 import com.ichi2.anki.common.android.AdaptionUtil
 import com.ichi2.anki.common.android.Animations
 import com.ichi2.anki.common.android.ApplicationContextInitializer
@@ -236,6 +237,7 @@ open class AnkiDroidApp :
         with(anki) { initializeAnkiDroidDirectory() }
         with(anki) { setupDayRollover() }
         setupRecurringAlarms()
+        setupCardNotifications()
 
         setupLifecycleLogging()
         setupActivityAgnosticDialogs()
@@ -568,6 +570,13 @@ open class AnkiDroidApp :
     private fun setupRecurringAlarms() {
         setup("setupRecurringAlarms") {
             restoreRecurringAlarms(this, RECURRING_WIDGETS)
+        }
+    }
+
+    /** Card notifications may have been cancelled, for example by a profile switch */
+    private fun setupCardNotifications() {
+        setup("setupCardNotifications") {
+            CardNotificationScheduler.ensureScheduled(this)
         }
     }
 

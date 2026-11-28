@@ -5,4 +5,6 @@ package com.ichi2.anki.worker
 object UniqueWorkNames {
     const val SYNC = "sync"
     const val SYNC_MEDIA = "syncMedia"
+    const val CARD_NOTIFICATIONS = "cardNotifications"
+    const val CARD_NOTIFICATIONS_NOW = "cardNotificationsNow"
 }

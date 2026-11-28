@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Card notifications: the next due card is shown as a notification, and can be graded from it -->
+    <string name="card_notifications_title" maxLength="41" comment="Name of the feature which shows due cards in notifications. Settings screen title and notification channel name.">Card notifications</string>
+    <string name="card_notifications_summary_review" comment="Summary entry of the 'Card notifications' settings header">Review from a notification</string>
+
+    <string name="card_notifications_enable_title" maxLength="41">Send me cards as notifications</string>
+    <string name="card_notifications_enable_summary">Regularly shows the next due card. Reveal the answer and grade it without opening AnkiDroid</string>
+    <string name="card_notifications_deck_title" maxLength="41">Deck to review</string>
+    <string name="card_notifications_current_deck" comment="Option of 'Deck to review': use the deck which is currently selected in AnkiDroid">Currently selected deck</string>
+    <string name="card_notifications_interval_title" maxLength="41">How often</string>
+    <string name="card_notifications_every_30_minutes">Every 30 minutes</string>
+    <string name="card_notifications_every_hour">Every hour</string>
+    <string name="card_notifications_every_2_hours">Every 2 hours</string>
+    <string name="card_notifications_every_4_hours">Every 4 hours</string>
+    <string name="card_notifications_interval_note">Android may delay notifications by a few minutes to save battery</string>
+    <string name="card_notifications_quiet_hours_title" maxLength="41">Quiet hours</string>
+    <string name="card_notifications_quiet_hours_summary" comment="%1$s and %2$s are times of day, for example 22:00 and 08:00">No cards between %1$s and %2$s</string>
+    <string name="card_notifications_quiet_start_title" maxLength="41">Quiet hours start at</string>
+    <string name="card_notifications_quiet_end_title" maxLength="41">Quiet hours end at</string>
+    <string name="card_notifications_max_per_day_title" maxLength="41">Maximum per day</string>
+    <string name="card_notifications_no_limit">No limit</string>
+    <string name="card_notifications_style_title" maxLength="41">Notification look</string>
+    <string name="card_notifications_style_card">Card design, as in the study screen</string>
+    <string name="card_notifications_style_text">Plain text</string>
+    <string name="card_notifications_continue_title" maxLength="41">Show the next card after grading</string>
+    <string name="card_notifications_continue_summary">Keep reviewing from the notification until no cards are due</string>
+    <string name="card_notifications_test_title" maxLength="41">Send a card now</string>
+    <string name="card_notifications_test_summary">Shows the next due card immediately, ignoring quiet hours and the daily maximum</string>
+    <string name="card_notifications_channel_settings_title" maxLength="41">Sound and vibration</string>
+    <string name="card_notifications_channel_settings_summary">Change how card notifications alert you in the Android settings</string>
+    <string name="card_notifications_permission_required">Allow AnkiDroid to post notifications to receive cards</string>
+
+    <!-- Notifications -->
+    <string name="card_notifications_public_title">A card is ready to review</string>
+    <string name="card_notifications_media_hint">Expand the notification to see the card</string>
+    <string name="card_notifications_rich_content_hint">This card contains images or formulas. Tap to open it in AnkiDroid</string>
+    <string name="card_notifications_render_failed_hint">This card could not be drawn here. Tap to open it in AnkiDroid</string>
+    <string name="card_notifications_graded" comment="Shown after grading a card from a notification. %1$s is the button name (Again, Hard, Good, Easy), %2$s is the time until the card is shown again, for example '10m' or '4d'">%1$s · back in %2$s</string>
+    <string name="card_notifications_already_reviewed">This card was already reviewed in AnkiDroid</string>
+    <string name="card_notifications_all_done" comment="%s is the name of a deck">No more cards due in %s</string>
+    <string name="card_notifications_grading_failed">The card could not be graded. Open AnkiDroid to review it</string>
+    <string name="card_notifications_card_sent">A card was sent to your notifications</string>
+    <string name="card_notifications_nothing_due">No card is due in this deck right now</string>
+</resources>

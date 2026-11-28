@@ -112,6 +112,7 @@ class HeaderFragment : SettingsFragment() {
                     index(R.xml.preferences_notifications)
                 }
 
+                index(R.xml.preferences_card_notifications)
                 index(R.xml.preferences_appearance)
                 if (!Prefs.isNewStudyScreenEnabled) {
                     index(R.xml.preferences_custom_buttons)
@@ -266,6 +267,7 @@ class HeaderFragment : SettingsFragment() {
                 is SyncSettingsFragment, is CustomSyncServerSettingsFragment -> R.string.pref_sync_screen_key
                 is NotificationsSettingsFragment -> R.string.pref_notifications_screen_key
                 is ScheduleRemindersFragment -> R.string.pref_review_reminders_screen_key
+                is CardNotificationsSettingsFragment -> R.string.pref_card_notifications_screen_key
                 is AppearanceSettingsFragment, is CustomButtonsSettingsFragment -> R.string.pref_appearance_screen_key
                 is ControlsSettingsFragment -> R.string.pref_controls_screen_key
                 is AccessibilitySettingsFragment -> R.string.pref_accessibility_screen_key
