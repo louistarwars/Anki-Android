@@ -44,6 +44,9 @@ class FakeNotion(
     /** Database → its data sources, for the resolution of a data source after a 404 */
     val databases = mutableMapOf<String, List<String>>()
 
+    /** Pages whose updates fail with a 404, as if they were deleted meanwhile */
+    val failingPatches = mutableSetOf<String>()
+
     /** The next requests answered with a 429 */
     var rateLimitedRequests = 0
 
@@ -101,6 +104,7 @@ class FakeNotion(
             }
             request.method == "POST" && path == "pages" -> createPage(body!!)
             request.method == "PATCH" && parts[0] == "pages" -> {
+                if (parts[1] in failingPatches) return error(404, "object_not_found")
                 val page = pages[parts[1]] ?: return error(404, "object_not_found")
                 body!!["properties"]!!.jsonObject.forEach { (name, value) -> page.properties[name] = value.jsonObject }
                 ok(pageJson(page))

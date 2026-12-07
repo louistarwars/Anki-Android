@@ -37,4 +37,5 @@
     <string name="notion_bridge_error_not_connected">Integration not connected to the page ‘Anki ↔ Claude’</string>
     <string name="notion_bridge_error_network">Network unavailable: the next sync will continue</string>
     <string name="notion_bridge_error_api" comment="%1$d is an HTTP status, %2$s a Notion error code">Notion error %1$d %2$s</string>
+    <string name="notion_bridge_token_not_saved">The token couldn’t be saved on this device</string>
 </resources>

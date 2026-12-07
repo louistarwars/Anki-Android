@@ -332,6 +332,37 @@ class NotionBridgeTest : RobolectricTest() {
         }
 
     @Test
+    fun `a Notion error on one line doesn't stop the others`() =
+        runTest {
+            addNote(addDeck("Cible"), "existing")
+            runDone()
+            val basic = pageNamed(FakeNotion.NOTETYPES, "Nom", "Basic").id
+            val deck = pageNamed(FakeNotion.DECKS, "Nom complet", "Cible").id
+            val broken = inboxLine("""{"Front": "a"}""", basic, deck)
+            val fine = inboxLine("""{"Front": "b"}""", basic, deck)
+            notion.failingPatches += broken.id
+
+            val first = runDone()
+            assertEquals(1, first.imported)
+            assertEquals(1, first.errors)
+            assertNotNull(first.technicalError)
+            assertEquals("Importé", status(fine))
+            val count = col.noteCount()
+
+            // the note of the broken line was recorded: its status fails again, the next line is imported
+            val later = inboxLine("""{"Front": "c"}""", basic, deck)
+            val second = runDone()
+            assertEquals(1, second.imported)
+            assertEquals("Importé", status(later))
+            assertEquals(count + 1, col.noteCount())
+
+            notion.failingPatches.clear()
+            assertEquals(1, runDone().imported)
+            assertEquals("Importé", status(broken))
+            assertEquals(count + 1, col.noteCount(), "never imported twice")
+        }
+
+    @Test
     fun `the via_claude tag is optional`() =
         runTest {
             addNote(addDeck("Cible"), "existing")

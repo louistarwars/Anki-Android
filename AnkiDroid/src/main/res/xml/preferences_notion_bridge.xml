@@ -4,10 +4,9 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:title="@string/notion_bridge_title"
     android:key="@string/pref_notion_bridge_screen_key">
-    <!-- the value is stored encrypted by NotionTokenStore, not in the preferences -->
+    <!-- the value goes to NotionTokenStore (encrypted), never to the preferences: see NotionBridgeSettingsFragment -->
     <EditTextPreference
         android:key="@string/notion_bridge_token_key"
-        android:persistent="false"
         android:title="@string/notion_bridge_token_title"
         android:dialogMessage="@string/notion_bridge_token_dialog" />
     <SwitchPreferenceCompat

@@ -23,6 +23,7 @@ import com.ichi2.anki.notionbridge.message
 import com.ichi2.anki.snackbar.showSnackbar
 import com.ichi2.utils.Permissions.attemptToEnableNotifications
 import kotlinx.coroutines.launch
+import timber.log.Timber
 
 /** Settings of the Notion bridge: see NOTION_BRIDGE.md */
 class NotionBridgeSettingsFragment : SettingsFragment() {
@@ -56,7 +57,13 @@ class NotionBridgeSettingsFragment : SettingsFragment() {
                         value: String?,
                     ) {
                         val token = value?.trim().orEmpty()
-                        if (token.isEmpty()) tokenStore.clear() else tokenStore.set(token)
+                        try {
+                            if (token.isEmpty()) tokenStore.clear() else tokenStore.set(token)
+                        } catch (e: Exception) {
+                            Timber.w("the token couldn't be saved: %s", e.javaClass.simpleName)
+                            showSnackbar(CommonString.notion_bridge_token_not_saved)
+                            return
+                        }
                         NotionBridgeScheduler.applySettings(requireContext())
                         updateTokenSummary()
                         if (token.isNotEmpty() && !canPostNotifications(requireContext())) {

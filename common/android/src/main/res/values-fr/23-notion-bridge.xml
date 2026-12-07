@@ -36,4 +36,5 @@
     <string name="notion_bridge_error_not_connected">Intégration non connectée à la page Anki ↔ Claude</string>
     <string name="notion_bridge_error_network">Réseau indisponible : la prochaine synchro reprendra</string>
     <string name="notion_bridge_error_api">Erreur Notion %1$d %2$s</string>
+    <string name="notion_bridge_token_not_saved">Le token n’a pas pu être enregistré sur cet appareil</string>
 </resources>

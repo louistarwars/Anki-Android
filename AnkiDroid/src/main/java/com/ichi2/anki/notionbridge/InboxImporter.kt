@@ -88,22 +88,8 @@ class InboxImporter(
         val pages = client.queryAll(dataSourceId, filter, sorts).map { NotionPage(it) }
         Timber.tag(NotionClient.LOG_TAG).i("inbox: %d pages to import", pages.size)
         for (page in pages) {
-            // already imported: only its status is missing
-            registry.noteIdFor(page.id)?.let { noteId ->
-                markImported(page, noteId, status)
-                result.imported++
-                continue
-            }
             try {
-                val noteId = importPage(page, notetypePages, deckPages)
-                registry.record(page.id, noteId)
-                markImported(page, noteId, status)
-                result.imported++
-                Timber.tag(NotionClient.LOG_TAG).i("inbox: page %s imported as note %d", page.id, noteId)
-            } catch (e: InboxLineException) {
-                Timber.tag(NotionClient.LOG_TAG).i("inbox: page %s refused", page.id)
-                markError(page, e.message, status)
-                result.errors++
+                importLine(page, notetypePages, deckPages, status, result)
             } catch (e: NotionApiException) {
                 if (e.isUnauthorized || e.status == 429 || e.status >= 500) throw e
                 // a problem with this line only (a page deleted meanwhile, for example)
@@ -113,6 +99,35 @@ class InboxImporter(
             }
         }
         return result
+    }
+
+    /** Imports one line, and sets its status in Notion */
+    private suspend fun importLine(
+        page: NotionPage,
+        notetypePages: Map<String, NoteTypeId>,
+        deckPages: Map<String, DeckId>,
+        status: StatusNames,
+        result: InboxResult,
+    ) {
+        // already imported: only its status is missing
+        registry.noteIdFor(page.id)?.let { noteId ->
+            markImported(page, noteId, status)
+            result.imported++
+            return
+        }
+        val noteId =
+            try {
+                importPage(page, notetypePages, deckPages)
+            } catch (e: InboxLineException) {
+                Timber.tag(NotionClient.LOG_TAG).i("inbox: page %s refused", page.id)
+                markError(page, e.message, status)
+                result.errors++
+                return
+            }
+        registry.record(page.id, noteId)
+        Timber.tag(NotionClient.LOG_TAG).i("inbox: page %s imported as note %d", page.id, noteId)
+        markImported(page, noteId, status)
+        result.imported++
     }
 
     private suspend fun importPage(
