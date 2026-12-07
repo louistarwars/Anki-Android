@@ -43,14 +43,15 @@ class DailyItemWidgetProvider : AppWidgetProvider() {
         appWidgetManager: AppWidgetManager,
         appWidgetIds: IntArray,
     ) {
-        val pendingResult = goAsync()
+        // null when onReceive isn't called by the system (tests drive the receiver directly)
+        val pendingResult: PendingResult? = goAsync()
         applicationScope.launch {
             try {
                 withTimeoutOrNull(8.seconds) { update(context, appWidgetManager, appWidgetIds) }
             } catch (e: Exception) {
                 Timber.w(e, "could not update the daily item widget")
             } finally {
-                pendingResult.finish()
+                pendingResult?.finish()
             }
         }
     }
