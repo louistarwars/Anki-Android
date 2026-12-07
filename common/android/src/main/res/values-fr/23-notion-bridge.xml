@@ -23,7 +23,7 @@
     <string name="notion_bridge_already_running">Une synchro avec Notion est déjà en cours</string>
     <string name="notion_bridge_no_token">Saisissez d’abord le token d’intégration</string>
     <string name="notion_bridge_collection_unavailable">La collection est occupée (synchro en cours ?) : réessayez plus tard</string>
-    <string name="notion_bridge_notification">%1$s, %2$s</string>
+    <string name="notion_bridge_notification">Notion : %1$s, %2$s</string>
     <plurals name="notion_bridge_notes_imported">
         <item quantity="one">%d note importée</item>
         <item quantity="other">%d notes importées</item>

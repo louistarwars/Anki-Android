@@ -24,7 +24,7 @@
     <string name="notion_bridge_already_running">A sync with Notion is already running</string>
     <string name="notion_bridge_no_token">Enter the integration token first</string>
     <string name="notion_bridge_collection_unavailable">The collection is busy (sync in progress?): try again later</string>
-    <string name="notion_bridge_notification" comment="%1$s is ‘3 notes imported’, %2$s ‘1 error’">%1$s, %2$s</string>
+    <string name="notion_bridge_notification" comment="%1$s is ‘3 notes imported’, %2$s ‘1 error’">Notion: %1$s, %2$s</string>
     <plurals name="notion_bridge_notes_imported">
         <item quantity="one">%d note imported</item>
         <item quantity="other">%d notes imported</item>
