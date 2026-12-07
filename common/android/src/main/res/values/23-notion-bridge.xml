@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <!-- Notion bridge: an assistant writes notes in Notion, AnkiDroid imports them -->
+    <string name="notion_bridge_title" maxLength="41" comment="Settings screen of the link between AnkiDroid and Notion">Notion bridge</string>
+    <string name="notion_bridge_summary">Import the notes written in Notion by Claude, and publish your decks and note types there</string>
+    <string name="notion_bridge_token_title" maxLength="41">Integration token</string>
+    <string name="notion_bridge_token_set">Saved, encrypted on this device</string>
+    <string name="notion_bridge_token_unset">Not set: paste the token of your Notion internal integration</string>
+    <string name="notion_bridge_token_dialog">Paste the token of the integration connected to the page ‘Anki ↔ Claude’. Leave empty to remove it.</string>
+    <string name="notion_bridge_notetypes_source_title" maxLength="41">Data source: note types</string>
+    <string name="notion_bridge_decks_source_title" maxLength="41">Data source: decks</string>
+    <string name="notion_bridge_inbox_source_title" maxLength="41">Data source: inbox</string>
+    <string name="notion_bridge_auto_sync_title" maxLength="41">Automatic sync</string>
+    <string name="notion_bridge_auto_sync_summary">Every 15 minutes with a connection, and when AnkiDroid is opened</string>
+    <string name="notion_bridge_via_claude_title" maxLength="41">Add the via_claude tag</string>
+    <string name="notion_bridge_via_claude_summary">To the notes imported from Notion</string>
+    <string name="notion_bridge_sync_now_title" maxLength="41">Sync with Notion now</string>
+    <string name="notion_bridge_import_menu" maxLength="28" comment="Menu of the deck list">Import from Notion</string>
+    <string name="notion_bridge_last_cycle_title" maxLength="41">Last cycle</string>
+    <string name="notion_bridge_last_cycle_never">No cycle yet</string>
+    <string name="notion_bridge_last_cycle_summary" comment="%1$s is a date and time, %2$s ‘3 notes imported’, %3$s ‘1 error’">%1$s · %2$s, %3$s</string>
+    <string name="notion_bridge_last_technical_error" comment="%1$s is a date and time, %2$s an error message">Last technical error (%1$s): %2$s</string>
+    <string name="notion_bridge_running">Syncing with Notion…</string>
+    <string name="notion_bridge_already_running">A sync with Notion is already running</string>
+    <string name="notion_bridge_no_token">Enter the integration token first</string>
+    <string name="notion_bridge_collection_unavailable">The collection is busy (sync in progress?): try again later</string>
+    <string name="notion_bridge_notification" comment="%1$s is ‘3 notes imported’, %2$s ‘1 error’">%1$s, %2$s</string>
+    <plurals name="notion_bridge_notes_imported">
+        <item quantity="one">%d note imported</item>
+        <item quantity="other">%d notes imported</item>
+    </plurals>
+    <plurals name="notion_bridge_errors">
+        <item quantity="one">%d error</item>
+        <item quantity="other">%d errors</item>
+    </plurals>
+    <string name="notion_bridge_error_token">Invalid or revoked Notion token</string>
+    <string name="notion_bridge_error_not_connected">Integration not connected to the page ‘Anki ↔ Claude’</string>
+    <string name="notion_bridge_error_network">Network unavailable: the next sync will continue</string>
+    <string name="notion_bridge_error_api" comment="%1$d is an HTTP status, %2$s a Notion error code">Notion error %1$d %2$s</string>
+</resources>

@@ -7,4 +7,5 @@ object NotificationId {
     const val SYNC_MEDIA = 123
     const val CARD_NOTIFICATION = 140
     const val DAILY_QUOTE = 141
+    const val NOTION_BRIDGE = 150
 }

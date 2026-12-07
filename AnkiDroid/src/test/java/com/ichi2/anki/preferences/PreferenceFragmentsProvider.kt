@@ -32,6 +32,7 @@ class PreferenceFragmentsProvider : TestParameterValuesProvider() {
                 ScheduleRemindersFragment::class,
                 CardNotificationsSettingsFragment::class,
                 LearningToolsSettingsFragment::class,
+                NotionBridgeSettingsFragment::class,
                 AppearanceSettingsFragment::class,
                 CustomButtonsSettingsFragment::class,
                 ControlsSettingsFragment::class,

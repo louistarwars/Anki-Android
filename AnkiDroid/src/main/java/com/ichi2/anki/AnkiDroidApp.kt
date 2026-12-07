@@ -64,6 +64,7 @@ import com.ichi2.anki.multiprofile.ProfileContextWrapper
 import com.ichi2.anki.multiprofile.ProfileManager
 import com.ichi2.anki.multiprofile.isPhoenixProcess
 import com.ichi2.anki.navigation.initializeNavigator
+import com.ichi2.anki.notionbridge.NotionBridgeScheduler
 import com.ichi2.anki.observability.ChangeManager
 import com.ichi2.anki.preferences.SharedPreferencesProvider
 import com.ichi2.anki.recorder.VoiceRecorder
@@ -577,6 +578,7 @@ open class AnkiDroidApp :
     private fun setupCardNotifications() {
         setup("setupCardNotifications") {
             CardNotificationScheduler.ensureScheduled(this)
+            NotionBridgeScheduler.ensureScheduled(this)
         }
     }
 

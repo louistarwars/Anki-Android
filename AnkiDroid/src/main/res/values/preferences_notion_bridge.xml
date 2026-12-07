@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation,DuplicateCrowdInStrings">
+    <!-- Notion bridge -->
+    <string name="pref_notion_bridge_screen_key">notionBridgeScreen</string>
+    <!-- not stored in the preferences: the token is encrypted by NotionTokenStore -->
+    <string name="notion_bridge_token_key">notionBridgeToken</string>
+    <string name="notion_bridge_notetypes_source_key">notionBridgeNotetypesSource</string>
+    <string name="notion_bridge_decks_source_key">notionBridgeDecksSource</string>
+    <string name="notion_bridge_inbox_source_key">notionBridgeInboxSource</string>
+    <string name="notion_bridge_auto_sync_key">notionBridgeAutoSync</string>
+    <string name="notion_bridge_via_claude_key">notionBridgeViaClaudeTag</string>
+    <string name="notion_bridge_sync_now_key">notionBridgeSyncNow</string>
+    <string name="notion_bridge_last_cycle_key">notionBridgeLastCycle</string>
+
+    <string name="notion_bridge_notetypes_source_default" translatable="false">42f0635c-b169-813a-98e2-000bb55b35d4</string>
+    <string name="notion_bridge_decks_source_default" translatable="false">42f0635c-b169-812f-8c73-000bcf308a45</string>
+    <string name="notion_bridge_inbox_source_default" translatable="false">42f0635c-b169-8195-91e7-000b38b3ba2b</string>
+
+    <string-array name="notion_bridge_summary_entries">
+        <item>@string/notion_bridge_import_menu</item>
+        <item>@string/notion_bridge_auto_sync_title</item>
+    </string-array>
+</resources>

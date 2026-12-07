@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:title="@string/notion_bridge_title"
+    android:key="@string/pref_notion_bridge_screen_key">
+    <!-- the value is stored encrypted by NotionTokenStore, not in the preferences -->
+    <EditTextPreference
+        android:key="@string/notion_bridge_token_key"
+        android:persistent="false"
+        android:title="@string/notion_bridge_token_title"
+        android:dialogMessage="@string/notion_bridge_token_dialog" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="@string/notion_bridge_auto_sync_key"
+        android:title="@string/notion_bridge_auto_sync_title"
+        android:summary="@string/notion_bridge_auto_sync_summary" />
+    <SwitchPreferenceCompat
+        android:defaultValue="true"
+        android:key="@string/notion_bridge_via_claude_key"
+        android:title="@string/notion_bridge_via_claude_title"
+        android:summary="@string/notion_bridge_via_claude_summary" />
+    <Preference
+        android:key="@string/notion_bridge_sync_now_key"
+        android:title="@string/notion_bridge_sync_now_title" />
+    <Preference
+        android:key="@string/notion_bridge_last_cycle_key"
+        android:selectable="false"
+        android:title="@string/notion_bridge_last_cycle_title" />
+    <EditTextPreference
+        android:defaultValue="@string/notion_bridge_notetypes_source_default"
+        android:key="@string/notion_bridge_notetypes_source_key"
+        android:title="@string/notion_bridge_notetypes_source_title"
+        app:useSimpleSummaryProvider="true" />
+    <EditTextPreference
+        android:defaultValue="@string/notion_bridge_decks_source_default"
+        android:key="@string/notion_bridge_decks_source_key"
+        android:title="@string/notion_bridge_decks_source_title"
+        app:useSimpleSummaryProvider="true" />
+    <EditTextPreference
+        android:defaultValue="@string/notion_bridge_inbox_source_default"
+        android:key="@string/notion_bridge_inbox_source_key"
+        android:title="@string/notion_bridge_inbox_source_title"
+        app:useSimpleSummaryProvider="true" />
+</PreferenceScreen>

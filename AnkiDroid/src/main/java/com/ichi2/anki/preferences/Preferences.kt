@@ -334,6 +334,7 @@ fun getFragmentFromXmlRes(
         R.xml.preferences_notifications -> NotificationsSettingsFragment()
         R.xml.preferences_card_notifications -> CardNotificationsSettingsFragment()
         R.xml.preferences_learning_tools -> LearningToolsSettingsFragment()
+        R.xml.preferences_notion_bridge -> NotionBridgeSettingsFragment()
         R.xml.preferences_appearance -> AppearanceSettingsFragment()
         R.xml.preferences_controls -> ControlsSettingsFragment()
         R.xml.preferences_reviewer_controls -> ControlsSettingsFragment()

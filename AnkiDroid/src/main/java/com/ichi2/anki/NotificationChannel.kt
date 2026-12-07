@@ -72,6 +72,7 @@ enum class NotificationChannel(
     SYNC("Synchronization", CommonString.sync_title, NotificationManagerCompat.IMPORTANCE_LOW),
     REVIEW_REMINDERS("Review Reminders", CommonString.review_reminders_title, NotificationManagerCompat.IMPORTANCE_DEFAULT),
     CARD_NOTIFICATIONS("Card Notifications", CommonString.card_notifications_title, NotificationManagerCompat.IMPORTANCE_DEFAULT),
+    NOTION_BRIDGE("Notion Bridge", CommonString.notion_bridge_title, NotificationManagerCompat.IMPORTANCE_DEFAULT),
     ;
 
     fun getName(res: Resources) = res.getString(nameId)

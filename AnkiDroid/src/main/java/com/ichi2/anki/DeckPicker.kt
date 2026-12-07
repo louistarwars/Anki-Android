@@ -83,6 +83,7 @@ import com.google.android.material.snackbar.Snackbar
 import com.ichi2.anki.BottomNavController.NavigationItem
 import com.ichi2.anki.CollectionManager.TR
 import com.ichi2.anki.CollectionManager.withCol
+import com.ichi2.anki.CommonPlurals
 import com.ichi2.anki.DeckPickerFloatingActionMenu.CloseAnimation
 import com.ichi2.anki.DeckPickerFloatingActionMenu.FloatingActionBarToggleListener
 import com.ichi2.anki.InitialActivity.StartupFailure
@@ -176,8 +177,14 @@ import com.ichi2.anki.libanki.DeckId
 import com.ichi2.anki.libanki.sched.DeckNode
 import com.ichi2.anki.mediacheck.MediaCheckFragment
 import com.ichi2.anki.multiprofile.ProfileManager
+import com.ichi2.anki.notionbridge.NotionBridge
+import com.ichi2.anki.notionbridge.NotionBridgeScheduler
+import com.ichi2.anki.notionbridge.NotionBridgeTrigger
+import com.ichi2.anki.notionbridge.message
 import com.ichi2.anki.observability.ChangeManager
 import com.ichi2.anki.pages.AnkiPackageImporterFragment
+import com.ichi2.anki.preferences.NotionBridgeSettingsFragment
+import com.ichi2.anki.preferences.PreferencesActivity
 import com.ichi2.anki.progress.observeProgress
 import com.ichi2.anki.receiver.SdCardReceiver
 import com.ichi2.anki.reviewreminders.ReviewReminderScope
@@ -1567,6 +1574,11 @@ open class DeckPicker :
                 )
                 return true
             }
+            R.id.action_notion_import -> {
+                Timber.i("DeckPicker:: Import from Notion")
+                importFromNotion()
+                return true
+            }
             R.id.action_learning_tools -> {
                 Timber.i("DeckPicker:: Learning tools button pressed")
                 startActivity(SingleFragmentActivity.getIntent(this, com.ichi2.anki.learning.hub.LearningHubFragment::class))
@@ -1647,6 +1659,21 @@ open class DeckPicker :
         }
         viewModel.onScreenResumed()
         message?.let { dialogHandler.sendStoredMessage(it) }
+        // fork: Notion bridge, a cycle when the deck list is shown again
+        NotionBridgeScheduler.onForeground(this)
+    }
+
+    /** Fork: imports the notes of the Notion inbox now, or opens the settings of the bridge */
+    private fun importFromNotion() {
+        if (!NotionBridge.isConfigured(this)) {
+            startActivity(PreferencesActivity.getIntent(this, NotionBridgeSettingsFragment::class))
+            return
+        }
+        showSnackbar(CommonString.notion_bridge_running)
+        launchCatchingTask {
+            val result = NotionBridge.runOnce(applicationContext, NotionBridgeTrigger.MANUAL)
+            showSnackbar(result.message(this@DeckPicker))
+        }
     }
 
     override fun onResumeFragments() {

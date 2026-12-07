@@ -9,4 +9,6 @@ object UniqueWorkNames {
     const val CARD_NOTIFICATIONS_NOW = "cardNotificationsNow"
     const val CARD_NOTIFICATIONS_DAILY_QUOTE = "cardNotificationsDailyQuote"
     const val LEARNING_EXAM_PLAN = "learningExamPlan"
+    const val NOTION_BRIDGE = "notionBridge"
+    const val NOTION_BRIDGE_NOW = "notionBridgeNow"
 }

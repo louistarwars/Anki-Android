@@ -126,6 +126,16 @@ class PreferencesAnalyticsTest : RobolectricTest() {
             R.string.learning_exam_adjust_key,
             R.string.learning_dashboard_key,
             R.string.learning_daily_goal_key,
+            // Notion bridge: not reported (the token isn't stored in the preferences)
+            R.string.pref_notion_bridge_screen_key,
+            R.string.notion_bridge_token_key,
+            R.string.notion_bridge_notetypes_source_key,
+            R.string.notion_bridge_decks_source_key,
+            R.string.notion_bridge_inbox_source_key,
+            R.string.notion_bridge_auto_sync_key,
+            R.string.notion_bridge_via_claude_key,
+            R.string.notion_bridge_sync_now_key,
+            R.string.notion_bridge_last_cycle_key,
             // potential personal data
             R.string.sync_account_key, // syncAccount
             R.string.custom_sync_server_collection_url_key, // syncBaseUrl

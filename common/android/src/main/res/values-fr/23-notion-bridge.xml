@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: GPL-3.0-or-later -->
+<resources>
+    <string name="notion_bridge_title">Pont Notion</string>
+    <string name="notion_bridge_summary">Importer les notes écrites dans Notion par Claude, et y publier vos paquets et types de notes</string>
+    <string name="notion_bridge_token_title">Token d’intégration</string>
+    <string name="notion_bridge_token_set">Enregistré, chiffré sur cet appareil</string>
+    <string name="notion_bridge_token_unset">Non renseigné : collez le token de votre intégration interne Notion</string>
+    <string name="notion_bridge_token_dialog">Collez le token de l’intégration connectée à la page « Anki ↔ Claude ». Laissez vide pour le supprimer.</string>
+    <string name="notion_bridge_notetypes_source_title">Data source : types de notes</string>
+    <string name="notion_bridge_decks_source_title">Data source : paquets</string>
+    <string name="notion_bridge_inbox_source_title">Data source : boîte</string>
+    <string name="notion_bridge_auto_sync_title">Synchro automatique</string>
+    <string name="notion_bridge_auto_sync_summary">Toutes les 15 minutes avec une connexion, et à l’ouverture d’AnkiDroid</string>
+    <string name="notion_bridge_via_claude_title">Ajouter le tag via_claude</string>
+    <string name="notion_bridge_via_claude_summary">Aux notes importées depuis Notion</string>
+    <string name="notion_bridge_sync_now_title">Synchroniser maintenant</string>
+    <string name="notion_bridge_import_menu">Importer depuis Notion</string>
+    <string name="notion_bridge_last_cycle_title">Dernier cycle</string>
+    <string name="notion_bridge_last_cycle_never">Aucun cycle pour l’instant</string>
+    <string name="notion_bridge_last_cycle_summary">%1$s · %2$s, %3$s</string>
+    <string name="notion_bridge_last_technical_error">Dernière erreur technique (%1$s) : %2$s</string>
+    <string name="notion_bridge_running">Synchro avec Notion…</string>
+    <string name="notion_bridge_already_running">Une synchro avec Notion est déjà en cours</string>
+    <string name="notion_bridge_no_token">Saisissez d’abord le token d’intégration</string>
+    <string name="notion_bridge_collection_unavailable">La collection est occupée (synchro en cours ?) : réessayez plus tard</string>
+    <string name="notion_bridge_notification">%1$s, %2$s</string>
+    <plurals name="notion_bridge_notes_imported">
+        <item quantity="one">%d note importée</item>
+        <item quantity="other">%d notes importées</item>
+    </plurals>
+    <plurals name="notion_bridge_errors">
+        <item quantity="one">%d erreur</item>
+        <item quantity="other">%d erreurs</item>
+    </plurals>
+    <string name="notion_bridge_error_token">Token Notion invalide ou révoqué</string>
+    <string name="notion_bridge_error_not_connected">Intégration non connectée à la page Anki ↔ Claude</string>
+    <string name="notion_bridge_error_network">Réseau indisponible : la prochaine synchro reprendra</string>
+    <string name="notion_bridge_error_api">Erreur Notion %1$d %2$s</string>
+</resources>
