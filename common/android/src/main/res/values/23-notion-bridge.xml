@@ -3,7 +3,6 @@
 <resources>
     <!-- Notion bridge: an assistant writes notes in Notion, AnkiDroid imports them -->
     <string name="notion_bridge_title" maxLength="41" comment="Settings screen of the link between AnkiDroid and Notion">Notion bridge</string>
-    <string name="notion_bridge_summary">Import the notes written in Notion by Claude, and publish your decks and note types there</string>
     <string name="notion_bridge_token_title" maxLength="41">Integration token</string>
     <string name="notion_bridge_token_set">Saved, encrypted on this device</string>
     <string name="notion_bridge_token_unset">Not set: paste the token of your Notion internal integration</string>

@@ -22,6 +22,7 @@ import com.ichi2.anki.common.permissions.canPostNotifications
 import com.ichi2.anki.common.preferences.sharedPrefs
 import com.ichi2.anki.common.storage.CollectionHelper
 import com.ichi2.anki.common.storage.StorageDecision
+import com.ichi2.anki.common.time.TimeManager
 import com.ichi2.anki.notifications.NotificationId
 import com.ichi2.anki.notionbridge.Catalog.deckEntries
 import com.ichi2.anki.notionbridge.Catalog.notetypeEntries
@@ -118,7 +119,7 @@ object NotionBridge {
             val client = clientFactory?.invoke(token) ?: NotionClient(token)
             val result = runCycle(context, client)
             Timber.tag(NotionClient.LOG_TAG).i("cycle ended: %s, %d requests", result, client.requestCount)
-            val now = System.currentTimeMillis()
+            val now = TimeManager.time.intTimeMS()
             when (result) {
                 is NotionBridgeResult.Done -> {
                     NotionBridgeState.save(context, now, result.imported, result.errors, result.technicalError)

@@ -58,23 +58,23 @@ data class NotionBridgeState(
     val technicalErrorAt: Long?,
 ) {
     companion object {
-        private const val PREFS = "notion_bridge_state"
-        private const val LAST_RUN = "lastRunAt"
-        private const val IMPORTED = "imported"
-        private const val ERRORS = "errors"
-        private const val TECHNICAL_ERROR = "technicalError"
-        private const val TECHNICAL_ERROR_AT = "technicalErrorAt"
+        private const val PREFS_FILE = "notion_bridge_state"
+        private const val PREF_LAST_RUN = "lastRunAt"
+        private const val PREF_IMPORTED = "imported"
+        private const val PREF_ERRORS = "errors"
+        private const val PREF_TECHNICAL_ERROR = "technicalError"
+        private const val PREF_TECHNICAL_ERROR_AT = "technicalErrorAt"
 
-        private fun prefs(context: Context): SharedPreferences = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        private fun prefs(context: Context): SharedPreferences = context.getSharedPreferences(PREFS_FILE, Context.MODE_PRIVATE)
 
         fun load(context: Context): NotionBridgeState {
             val prefs = prefs(context)
             return NotionBridgeState(
-                lastRunAt = prefs.getLong(LAST_RUN, 0).takeIf { it > 0 },
-                imported = prefs.getInt(IMPORTED, 0),
-                errors = prefs.getInt(ERRORS, 0),
-                technicalError = prefs.getString(TECHNICAL_ERROR, null),
-                technicalErrorAt = prefs.getLong(TECHNICAL_ERROR_AT, 0).takeIf { it > 0 },
+                lastRunAt = prefs.getLong(PREF_LAST_RUN, 0).takeIf { it > 0 },
+                imported = prefs.getInt(PREF_IMPORTED, 0),
+                errors = prefs.getInt(PREF_ERRORS, 0),
+                technicalError = prefs.getString(PREF_TECHNICAL_ERROR, null),
+                technicalErrorAt = prefs.getLong(PREF_TECHNICAL_ERROR_AT, 0).takeIf { it > 0 },
             )
         }
 
@@ -86,12 +86,12 @@ data class NotionBridgeState(
             technicalError: String?,
         ) {
             prefs(context).edit {
-                putLong(LAST_RUN, at)
-                putInt(IMPORTED, imported)
-                putInt(ERRORS, errors)
+                putLong(PREF_LAST_RUN, at)
+                putInt(PREF_IMPORTED, imported)
+                putInt(PREF_ERRORS, errors)
                 if (technicalError != null) {
-                    putString(TECHNICAL_ERROR, technicalError)
-                    putLong(TECHNICAL_ERROR_AT, at)
+                    putString(PREF_TECHNICAL_ERROR, technicalError)
+                    putLong(PREF_TECHNICAL_ERROR_AT, at)
                 }
             }
         }

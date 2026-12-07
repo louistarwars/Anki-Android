@@ -13,6 +13,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import androidx.work.workDataOf
+import com.ichi2.anki.common.time.TimeManager
 import com.ichi2.anki.worker.UniqueWorkNames
 import timber.log.Timber
 import java.util.concurrent.TimeUnit
@@ -82,7 +83,7 @@ object NotionBridgeScheduler {
     fun onForeground(context: Context) {
         if (!isAutoSyncEnabled(context)) return
         val lastRun = NotionBridgeState.load(context).lastRunAt ?: 0
-        if (System.currentTimeMillis() - lastRun < FOREGROUND_MIN_INTERVAL_MS) return
+        if (TimeManager.time.intTimeMS() - lastRun < FOREGROUND_MIN_INTERVAL_MS) return
         val request =
             OneTimeWorkRequestBuilder<NotionBridgeWorker>()
                 .setConstraints(networkConstraint)

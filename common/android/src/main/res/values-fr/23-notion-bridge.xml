@@ -2,7 +2,6 @@
 <!-- SPDX-License-Identifier: GPL-3.0-or-later -->
 <resources>
     <string name="notion_bridge_title">Pont Notion</string>
-    <string name="notion_bridge_summary">Importer les notes écrites dans Notion par Claude, et y publier vos paquets et types de notes</string>
     <string name="notion_bridge_token_title">Token d’intégration</string>
     <string name="notion_bridge_token_set">Enregistré, chiffré sur cet appareil</string>
     <string name="notion_bridge_token_unset">Non renseigné : collez le token de votre intégration interne Notion</string>
